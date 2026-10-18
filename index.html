@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html>
 <head>
   <title>Russo-Ukrainian War Map (Polrad Mapping)</title>
@@ -821,7 +822,7 @@
       font-size: 12.5px;
       flex-direction: column;
       gap: 6px;
-      width: min(280px, calc(100vw - 340px));
+      width: min(300px, calc(100vw - 340px));
     }
     #adminPanel.open { display: flex; }
     #adminPanel h4 { font-size: 12px; margin: 0 0 6px; font-weight: 700; }
@@ -1117,6 +1118,15 @@
   <div class="panel-drag-handle" data-i18n-title="panelDragTitle" title="Drag to move"></div>
   <button class="panel-close-btn" title="Close">×</button>
   <h4 data-i18n="adminPanelTitle">Admin Tools — Zoom Boxes</h4>
+  
+  <div style="margin-bottom: 10px;">
+    <label style="font-size:11px; font-weight:600; color:var(--sub); display:block; margin-bottom:4px;" data-i18n="adminLineColor">Line Color</label>
+    <div style="display:flex; gap:8px;">
+      <button class="admin-color-btn" data-color="#ffd166" style="flex:1; justify-content:center; padding:4px; border:2px solid transparent; background:#ffd16622; color:#ffd166; font-weight:700; font-size:11px; border-radius:6px; cursor:pointer;">Yellow</button>
+      <button class="admin-color-btn" data-color="#3254ad" style="flex:1; justify-content:center; padding:4px; border:2px solid transparent; background:#3254ad22; color:#5a82f0; font-weight:700; font-size:11px; border-radius:6px; cursor:pointer;">Blue</button>
+    </div>
+  </div>
+
   <div class="admin-status" id="adminStatus" data-i18n="adminStatusIdle">Click "Draw Box 1" to define the main map area.</div>
   <div class="admin-actions">
     <button id="adminDrawBox1" data-i18n="adminDrawBox1">Draw Box 1</button>
@@ -1154,6 +1164,7 @@
       drawPanelTitle: "Draw tools",
       coordsPanelTitle: "Coordinates",
       adminPanelTitle: "Admin Tools — Zoom Boxes",
+      adminLineColor: "Line Color",
       toolGroupSolid: "Solid tools",
       toolGroupDashed: "Dashed tools",
       toolGroupShapes: "Shapes & utilities",
@@ -1261,6 +1272,7 @@
       drawPanelTitle: "Инструменты рисования",
       coordsPanelTitle: "Координаты",
       adminPanelTitle: "Инструменты админа — Рамки приближения",
+      adminLineColor: "Цвет линии",
       toolGroupSolid: "Сплошные инструменты",
       toolGroupDashed: "Пунктирные инструменты",
       toolGroupShapes: "Фигуры и утилиты",
@@ -3204,7 +3216,8 @@ var russiaFlagIcon = L.icon({
     tempBox: null,   // temporary rectangle during drawing
     connectorLines: [], // array of L.Polyline
     overlay: null,   // L.ImageOverlay
-    overlayActive: false
+    overlayActive: false,
+    color: '#ffd166' // default line color
   };
 
   var adminPanel = document.getElementById('adminPanel');
@@ -3215,6 +3228,22 @@ var russiaFlagIcon = L.icon({
   var adminGenerateBtn = document.getElementById('adminGenerate');
   var adminClearBtn = document.getElementById('adminClear');
   var adminBox2OverlayEl = document.getElementById('adminBox2Overlay');
+
+  // Admin color buttons
+  document.querySelectorAll('.admin-color-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      adminState.color = btn.dataset.color;
+      // Update active style
+      document.querySelectorAll('.admin-color-btn').forEach(function(b) {
+        b.style.borderColor = b === btn ? b.dataset.color : 'transparent';
+        b.style.background = b === btn ? b.dataset.color + '44' : b.dataset.color + '22';
+      });
+      // Update existing box lines and connectors if they exist
+      if (adminState.box1) adminState.box1.setStyle({ color: adminState.color });
+      if (adminState.box2) adminState.box2.setStyle({ color: adminState.color });
+      drawConnectorLines();
+    });
+  });
 
   function updateAdminUI() {
     if (!adminDrawBox1Btn) return;
@@ -3308,7 +3337,7 @@ var russiaFlagIcon = L.icon({
     // Draw 4 connecting lines
     for (var i = 0; i < 4; i++) {
       var line = L.polyline([c2[i], c1[i]], {
-        color: '#ffd166',
+        color: adminState.color,
         weight: 2,
         dashArray: '8 4',
         pane: 'adminPane',
@@ -3326,17 +3355,6 @@ var russiaFlagIcon = L.icon({
     if (adminState.overlay) { map.removeLayer(adminState.overlay); adminState.overlay = null; }
 
     // Capture the map as an image, then crop to box2 and scale up into box1
-    // We'll use a canvas to composite the zoomed area.
-    // For simplicity, we'll capture the whole map, then draw a scaled portion.
-    // But html2canvas may be slow and inaccurate for tiles. We'll use a simpler approach:
-    // Use the map's container to capture a snapshot of box2 region using leaflet's built-in methods? Not directly.
-    // Instead, we can use a temporary canvas and draw the map tiles? That's complex.
-    // Since we have html2canvas, we can capture the whole map area, then crop and scale.
-    // We'll do this asynchronously.
-
-    // For the overlay, we need to capture the map at the time of generation.
-    // We'll use html2canvas on the map container.
-
     var mapEl = document.getElementById('map');
     // Hide admin boxes and connectors temporarily to avoid capturing them in the snapshot
     var box1Visible = adminState.box1 && map.hasLayer(adminState.box1);
@@ -3423,10 +3441,6 @@ var russiaFlagIcon = L.icon({
       adminResultEl.textContent = t('adminResultDone');
       adminResultEl.style.color = 'var(--accent)';
 
-      // Also show a border around the overlay
-      // We can add a rectangle on top of the overlay to highlight it
-      // But we already have box1 rectangle. We'll keep it.
-
     }).catch(function(err) {
       console.error('Admin capture failed:', err);
       adminResultEl.textContent = 'Capture failed: ' + err.message;
@@ -3487,7 +3501,7 @@ var russiaFlagIcon = L.icon({
     if (e.originalEvent) e.originalEvent.preventDefault();
     adminState.dragStart = e.latlng;
     if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-    var color = adminState.drawingMode === 'box1' ? '#ffd166' : '#3254ad';
+    var color = adminState.drawingMode === 'box1' ? adminState.color : adminState.color;
     adminState.tempBox = L.rectangle(L.latLngBounds(e.latlng, e.latlng), {
       color: color, weight: 2, fillOpacity: 0.1, dashArray: '6 4', pane: 'adminPane'
     }).addTo(map);
@@ -3510,7 +3524,7 @@ var russiaFlagIcon = L.icon({
       return;
     }
 
-    var color = adminState.drawingMode === 'box1' ? '#ffd166' : '#3254ad';
+    var color = adminState.color;
     var finalBox = L.rectangle(bounds, {
       color: color, weight: 2, fillOpacity: 0.08, pane: 'adminPane'
     }).addTo(map);
