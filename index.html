@@ -98,6 +98,32 @@
     .sidebar-header{padding:16px 18px 12px;border-bottom:1px solid var(--border);}
     .sidebar-header h1{font-size:14.5px;margin:0 0 2px;font-weight:700;letter-spacing:.01em;}
     .sidebar-header p{font-size:11px;color:var(--sub);margin:0;}
+    .day-counter{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .01em;
+    }
+    .day-counter .counter-number{
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .day-counter .counter-label{
+      color: var(--sub);
+      font-weight: 500;
+      font-size: 11px;
+    }
 
     .toolbar{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;}
 
@@ -637,294 +663,12 @@
       width:calc(100vw - 24px);
       bottom:12px;
     }
-
-    /* ===== WELCOME PAGE ===== */
-    #welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(135deg, #0f1219 0%, #1a1f2b 50%, #0d1117 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Inter', sans-serif;
-      color: #eef1f7;
-      padding: 20px;
-      transition: opacity 0.5s ease;
-    }
-    #welcome-screen.fade-out { opacity: 0; pointer-events: none; }
-    .welcome-card {
-      background: rgba(28, 33, 44, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(52, 61, 82, 0.6);
-      border-radius: 24px;
-      padding: 48px 56px;
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.06);
-    }
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(50, 84, 173, 0.25);
-      border: 1px solid rgba(64, 100, 201, 0.5);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #7a9eff;
-      margin-bottom: 24px;
-    }
-    .welcome-badge .dot {
-      width: 6px; height: 6px; border-radius: 50%; background: #35c98c;
-      box-shadow: 0 0 8px #35c98c;
-    }
-    .welcome-title {
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin: 0 0 8px;
-      background: linear-gradient(135deg, #ffffff 0%, #b8c4e0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .welcome-subtitle {
-      font-size: 15px;
-      color: #8891a5;
-      margin: 0 0 32px;
-      font-weight: 400;
-      line-height: 1.6;
-    }
-    .welcome-divider {
-      width: 60px; height: 2px; margin: 0 auto 32px;
-      background: linear-gradient(90deg, transparent, #3254ad, transparent);
-    }
-    .lang-options {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
-    .lang-btn {
-      flex: 1;
-      max-width: 220px;
-      background: rgba(35, 42, 58, 0.8);
-      border: 2px solid #343d52;
-      border-radius: 14px;
-      padding: 20px 24px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: #eef1f7;
-      font-family: inherit;
-    }
-    .lang-btn:hover {
-      border-color: #4064c9;
-      background: rgba(50, 84, 173, 0.2);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(50, 84, 173, 0.25);
-    }
-    .lang-btn .flag-icon { font-size: 32px; line-height: 1; }
-    .lang-btn .lang-name { font-size: 16px; font-weight: 700; }
-    .lang-btn .lang-native { font-size: 12px; color: #8891a5; font-weight: 400; }
-    .welcome-footer {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(52, 61, 82, 0.5);
-    }
-    .welcome-footer a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #8891a5;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 500;
-      transition: color 0.15s;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-    .welcome-footer a:hover { color: #7a9eff; background: rgba(50, 84, 173, 0.15); }
-    .welcome-version {
-      font-size: 10px;
-      color: #4a5468;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .welcome-admin-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      color: #4a5468;
-      cursor: pointer;
-      text-decoration: none;
-      transition: color 0.15s;
-      margin-top: 8px;
-    }
-    .welcome-admin-link:hover { color: #7a9eff; }
-
-    :root[data-theme="light"] #welcome-screen {
-      background: linear-gradient(135deg, #eef1f7 0%, #dfe4f0 50%, #e8ecf5 100%);
-    }
-    :root[data-theme="light"] .welcome-card {
-      background: rgba(255, 255, 255, 0.85);
-      border-color: rgba(215, 220, 230, 0.8);
-      box-shadow: 0 32px 80px rgba(26, 30, 41, 0.15), inset 0 1px 0 rgba(255,255,255,0.8);
-    }
-    :root[data-theme="light"] .welcome-title {
-      background: linear-gradient(135deg, #1a1e29 0%, #3a4560 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    :root[data-theme="light"] .welcome-subtitle { color: #5b6478; }
-    :root[data-theme="light"] .lang-btn {
-      background: rgba(242, 244, 249, 0.9);
-      border-color: #d7dce6;
-      color: #1a1e29;
-    }
-    :root[data-theme="light"] .lang-btn:hover {
-      border-color: #3254ad;
-      background: rgba(50, 84, 173, 0.08);
-    }
-    :root[data-theme="light"] .welcome-footer a { color: #5b6478; }
-    :root[data-theme="light"] .welcome-footer a:hover { color: #3254ad; background: rgba(50, 84, 173, 0.08); }
-    :root[data-theme="light"] .welcome-version { color: #a0a8b8; }
-    :root[data-theme="light"] .welcome-admin-link { color: #a0a8b8; }
-
-    /* ===== ADMIN PANEL ===== */
-    #adminPanel {
-      position: fixed;
-      top: 64px;
-      left: 14px;
-      z-index: 1200;
-      display: none;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 4px 14px #0007;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      flex-direction: column;
-      gap: 6px;
-      width: min(300px, calc(100vw - 340px));
-    }
-    #adminPanel.open { display: flex; }
-    #adminPanel h4 { font-size: 12px; margin: 0 0 6px; font-weight: 700; }
-    #adminPanel .admin-status {
-      font-size: 11px;
-      color: var(--sub);
-      min-height: 20px;
-      margin-bottom: 4px;
-    }
-    #adminPanel .admin-status b { color: var(--accent); }
-    #adminPanel .admin-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    #adminPanel .admin-actions button { flex: 1; font-size: 11px; padding: 6px 8px; }
-    #adminPanel button.danger-btn {
-      border-color: var(--accent2);
-      color: var(--accent2);
-    }
-    #adminPanel button.danger-btn:hover {
-      background: var(--accent2);
-      color: #fff;
-    }
-    .admin-zoom-box {
-      border: 2px dashed #ffd166;
-      background: rgba(255, 209, 102, 0.08);
-      pointer-events: none;
-      z-index: 600;
-    }
-    .admin-zoom-box.filled {
-      border-style: solid;
-      border-color: #3254ad;
-      background: rgba(50, 84, 173, 0.15);
-    }
-    .admin-zoom-box .zoom-label {
-      position: absolute;
-      top: 4px;
-      left: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      color: #ffd166;
-      text-shadow: 0 1px 3px #000;
-      letter-spacing: 0.04em;
-    }
-    .admin-zoom-box.filled .zoom-label { color: #7a9eff; }
-    .admin-connector {
-      stroke: #ffd166;
-      stroke-width: 2;
-      stroke-dasharray: 8 4;
-      fill: none;
-      pointer-events: none;
-    }
-    .admin-connector.active { stroke: #3254ad; stroke-dasharray: none; }
-    #adminBox2Overlay {
-      position: absolute;
-      pointer-events: none;
-      z-index: 650;
-      border: 2px solid #ffd166;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.3);
-      display: none;
-    }
-    #adminBox2Overlay.active {
-      display: block;
-      border-color: #3254ad;
-    }
   </style>
 </head>
 
 <body>
 
 <div id="app">
-  <div id="welcome-screen">
-    <div class="welcome-card">
-      <div class="welcome-badge">
-        <span class="dot"></span>
-        <span data-i18n="welcomeBadge">Live Conflict Mapping</span>
-      </div>
-      <h1 class="welcome-title" data-i18n="welcomeTitle">Russo-Ukrainian War Map</h1>
-      <p class="welcome-subtitle" data-i18n="welcomeSubtitle">Interactive mapping of the front line, territorial control, and advances. Built by Polrad Mapping.</p>
-      <div class="welcome-divider"></div>
-      <p style="font-size:13px;color:var(--sub);margin:0 0 20px;font-weight:500;" data-i18n="welcomeChooseLang">Choose your language / Выберите язык</p>
-      <div class="lang-options">
-        <button class="lang-btn" id="welcomeLangEn">
-          <span class="flag-icon">🇬🇧</span>
-          <span class="lang-name">English</span>
-          <span class="lang-native">English</span>
-        </button>
-        <button class="lang-btn" id="welcomeLangRu">
-          <span class="flag-icon">🇷🇺</span>
-          <span class="lang-name">Русский</span>
-          <span class="lang-native">Русский</span>
-        </button>
-      </div>
-      <div class="welcome-footer">
-        <a href="https://x.com/polrad_mapping_" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-7l-5.5-6.9L4.2 22H1l8.1-9.3L1 2h7.2l5 6.3L18.9 2zm-1.2 18h1.7L6.4 4H4.6l13.1 16z"/></svg>
-          @polrad_mapping_
-        </a>
-        <span class="welcome-version">v2.0-sandbox</span>
-      </div>
-      <div style="margin-top:12px;">
-        <a class="welcome-admin-link" id="welcomeAdminToggle" data-i18n="welcomeAdminLink">Admin tools available in map</a>
-      </div>
-    </div>
-  </div>
 
   <div id="mapWrap">
     <div id="map"></div>
@@ -936,13 +680,16 @@
       <div class="ch-hotspot" data-i18n-title="crosshairHotspotTitle" title="View coordinates at the crosshair"></div>
     </div>
     <div id="watermark-overlay"></div>
-    <div id="adminBox2Overlay"></div>
   </div>
 
   <div id="sidebar">
     <div class="sidebar-header">
       <h1 data-i18n="mapTitle">Russo-Ukrainian War Map</h1>
       <p data-i18n="mapSubtitle">Polrad Mapping · sandbox</p>
+      <div class="day-counter">
+        <span class="counter-number" id="dayCounterNumber">—</span>
+        <span class="counter-label" data-i18n="dayCounterLabel">days since 24 Feb 2022</span>
+      </div>
     </div>
 
     <div class="toolbar">
@@ -957,10 +704,6 @@
       <button id="btnToolCoord" style="flex:1;" data-i18n-title="toolCoordTitle" title="Click anywhere on the map to look up its coordinates">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
         <span data-i18n="toolCoord">Coords</span>
-      </button>
-      <button id="btnToolAdmin" style="flex:1;" data-i18n-title="toolAdminTitle" title="Admin: create zoom-in boxes">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 8l3 3-3 3"/></svg>
-        <span data-i18n="toolAdmin">Admin</span>
       </button>
     </div>
 
@@ -1114,43 +857,17 @@
   <div class="panel-result" id="coords-result" data-i18n="coordsPrompt">Click anywhere on the map to display its precise coordinates.</div>
 </div>
 
-<div id="adminPanel">
-  <div class="panel-drag-handle" data-i18n-title="panelDragTitle" title="Drag to move"></div>
-  <button class="panel-close-btn" title="Close">×</button>
-  <h4 data-i18n="adminPanelTitle">Admin Tools — Zoom Boxes</h4>
-  
-  <div style="margin-bottom: 10px;">
-    <label style="font-size:11px; font-weight:600; color:var(--sub); display:block; margin-bottom:4px;" data-i18n="adminLineColor">Line Color</label>
-    <div style="display:flex; gap:8px;">
-      <button class="admin-color-btn" data-color="#ffd166" style="flex:1; justify-content:center; padding:4px; border:2px solid transparent; background:#ffd16622; color:#ffd166; font-weight:700; font-size:11px; border-radius:6px; cursor:pointer;">Yellow</button>
-      <button class="admin-color-btn" data-color="#3254ad" style="flex:1; justify-content:center; padding:4px; border:2px solid transparent; background:#3254ad22; color:#5a82f0; font-weight:700; font-size:11px; border-radius:6px; cursor:pointer;">Blue</button>
-    </div>
-  </div>
-
-  <div class="admin-status" id="adminStatus" data-i18n="adminStatusIdle">Click "Draw Box 1" to define the main map area.</div>
-  <div class="admin-actions">
-    <button id="adminDrawBox1" data-i18n="adminDrawBox1">Draw Box 1</button>
-    <button id="adminDrawBox2" data-i18n="adminDrawBox2" disabled>Draw Box 2</button>
-  </div>
-  <div class="admin-actions" style="margin-top:6px;">
-    <button id="adminGenerate" data-i18n="adminGenerate" disabled>Generate Zoom-In</button>
-    <button id="adminClear" class="danger-btn" data-i18n="adminClear">Clear</button>
-  </div>
-  <div class="panel-result" id="adminResult" style="font-size:11px;color:var(--sub);" data-i18n="adminResultIdle">No zoom-in boxes yet.</div>
-</div>
-
 <script>
+
   /* ===================== i18n ===================== */
   var STRINGS = {
     en: {
       mapTitle: "Russo-Ukrainian War Map",
       mapSubtitle: "Polrad Mapping · sandbox",
       toolRuler: "Ruler", toolDraw: "Draw", toolCoord: "Coords",
-      toolAdmin: "Admin",
       toolRulerTitle: "Measure distance along a path",
       toolDrawTitle: "Freehand sketch/annotate on the map",
       toolCoordTitle: "Click anywhere on the map to look up its coordinates",
-      toolAdminTitle: "Admin: create zoom-in boxes",
       layersHeading: "Layers",
       terrainHeading: "Terrain",
       terrainToggle: "Elevation overlay",
@@ -1163,8 +880,6 @@
       panelDragTitle: "Drag to move",
       drawPanelTitle: "Draw tools",
       coordsPanelTitle: "Coordinates",
-      adminPanelTitle: "Admin Tools — Zoom Boxes",
-      adminLineColor: "Line Color",
       toolGroupSolid: "Solid tools",
       toolGroupDashed: "Dashed tools",
       toolGroupShapes: "Shapes & utilities",
@@ -1206,24 +921,7 @@
       screenshot: "Screenshot",
       cities: "Cities captured",
       removeSearch: "Remove",
-      welcomeTitle: "Russo-Ukrainian War Map",
-      welcomeSubtitle: "Interactive mapping of the front line, territorial control, and advances. Built by Polrad Mapping.",
-      welcomeBadge: "Live Conflict Mapping",
-      welcomeChooseLang: "Choose your language / Выберите язык",
-      welcomeAdminLink: "Admin tools available in map",
-      adminPanelTitle: "Admin Tools — Zoom Boxes",
-      adminStatusIdle: "Click \"Draw Box 1\" to define the main map area.",
-      adminStatusBox1: "Box 1 set. Now draw Box 2 (the area to zoom in).",
-      adminStatusBox2: "Both boxes ready. Click \"Generate Zoom-In\".",
-      adminStatusDone: "Zoom-in generated! Download a screenshot to save it.",
-      adminDrawBox1: "Draw Box 1",
-      adminDrawBox2: "Draw Box 2",
-      adminGenerate: "Generate Zoom-In",
-      adminClear: "Clear",
-      adminResultIdle: "No zoom-in boxes yet.",
-      adminResultDone: "Zoom-in overlay active. Click a screenshot button to save.",
-      adminDrawHint: "Click and drag on the map to draw a box.",
-      locked: "Locked", unlocked: "Unlocked",
+      dayCounterLabel: "days since 24 Feb 2022",
       instructions: {
         polygon: "Click points to trace a shape, then click 'Finish shape'.",
         freehand: "Click and drag on the map to draw freely.",
@@ -1238,8 +936,7 @@
         'flag-ua': "Click anywhere on the map to drop a Ukraine flag marker.",
         'flag-ru': "Click anywhere on the map to drop a Russia flag marker.",
         eraser: "Click on any drawn shape or line to erase it (arrows erase as a whole).",
-        coords: "Click anywhere on the map to display its precise coordinates.",
-        admin: "Click and drag to draw Box 1 (main area), then Box 2 (zoom-in area)."
+        coords: "Click anywhere on the map to display its precise coordinates."
       },
       layerNames: {
         russia: "Russian-controlled territory",
@@ -1248,17 +945,16 @@
         towns: "Town borders (PWM)",
         forts: "Fortifications (Simple, PMapping832)",
         cities: "Cities captured"
-      }
+      },
+      locked: "Locked", unlocked: "Unlocked"
     },
     ru: {
       mapTitle: "Карта российско-украинской войны",
       mapSubtitle: "Polrad Mapping · песочница",
       toolRuler: "Линейка", toolDraw: "Рисовать", toolCoord: "Координаты",
-      toolAdmin: "Админ",
       toolRulerTitle: "Измерить расстояние по пути",
       toolDrawTitle: "Рисование/аннотирование на карте от руки",
       toolCoordTitle: "Нажмите в любом месте карты, чтобы узнать координаты",
-      toolAdminTitle: "Админ: создание рамок приближения",
       layersHeading: "Слои",
       terrainHeading: "Рельеф",
       terrainToggle: "Слой рельефа",
@@ -1271,8 +967,6 @@
       panelDragTitle: "Перетащите, чтобы переместить",
       drawPanelTitle: "Инструменты рисования",
       coordsPanelTitle: "Координаты",
-      adminPanelTitle: "Инструменты админа — Рамки приближения",
-      adminLineColor: "Цвет линии",
       toolGroupSolid: "Сплошные инструменты",
       toolGroupDashed: "Пунктирные инструменты",
       toolGroupShapes: "Фигуры и утилиты",
@@ -1314,24 +1008,7 @@
       screenshot: "Скриншот",
       cities: "Захваченные города",
       removeSearch: "Удалить",
-      welcomeTitle: "Карта российско-украинской войны",
-      welcomeSubtitle: "Интерактивная карта линии фронта, контроля территории и продвижений. Создано Polrad Mapping.",
-      welcomeBadge: "Живое картографирование конфликта",
-      welcomeChooseLang: "Choose your language / Выберите язык",
-      welcomeAdminLink: "Инструменты админа доступны на карте",
-      adminPanelTitle: "Инструменты админа — Рамки приближения",
-      adminStatusIdle: "Нажмите «Нарисовать рамку 1», чтобы определить основную область карты.",
-      adminStatusBox1: "Рамка 1 задана. Теперь нарисуйте рамку 2 (область для приближения).",
-      adminStatusBox2: "Обе рамки готовы. Нажмите «Создать приближение».",
-      adminStatusDone: "Приближение создано! Сделайте скриншот, чтобы сохранить.",
-      adminDrawBox1: "Нарисовать рамку 1",
-      adminDrawBox2: "Нарисовать рамку 2",
-      adminGenerate: "Создать приближение",
-      adminClear: "Очистить",
-      adminResultIdle: "Рамок приближения пока нет.",
-      adminResultDone: "Слой приближения активен. Нажмите кнопку скриншота, чтобы сохранить.",
-      adminDrawHint: "Нажмите и перетащите на карте, чтобы нарисовать рамку.",
-      locked: "Заблокировано", unlocked: "Разблокировано",
+      dayCounterLabel: "дней с 24 фев 2022",
       instructions: {
         polygon: "Нажимайте точки, чтобы обвести фигуру, затем нажмите «Завершить фигуру».",
         freehand: "Зажмите кнопку мыши и рисуйте свободно.",
@@ -1346,8 +1023,7 @@
         'flag-ua': "Нажмите на карте, чтобы поставить флаг Украины.",
         'flag-ru': "Нажмите на карте, чтобы поставить флаг России.",
         eraser: "Нажмите на нарисованную фигуру или линию, чтобы удалить её (стрелки удаляются целиком).",
-        coords: "Нажмите в любом месте карты, чтобы увидеть точные координаты.",
-        admin: "Нажмите и перетащите, чтобы нарисовать рамку 1 (основная область), затем рамку 2 (область приближения)."
+        coords: "Нажмите в любом месте карты, чтобы увидеть точные координаты."
       },
       layerNames: {
         russia: "Территория под контролем России",
@@ -1356,7 +1032,8 @@
         towns: "Границы городов (PWM)",
         forts: "Укрепления (Simple, PMapping832)",
         cities: "Захваченные города"
-      }
+      },
+      locked: "Заблокировано", unlocked: "Разблокировано"
     }
   };
   var currentLang = 'en';
@@ -1391,13 +1068,25 @@
     updateInstructions();
     if (advIndex >= 0) renderAdvance();
     renderSummary();
-    updateAdminUI();
   }
   function setLanguage(lang) {
     currentLang = (lang === 'ru') ? 'ru' : 'en';
     try { localStorage.setItem('polradLang_v1', currentLang); } catch (e) {}
     applyLanguage();
   }
+
+  /* ===================== DAY COUNTER ===================== */
+  function updateDayCounter() {
+    var start = new Date(2022, 1, 24); // Feb 24, 2022
+    var now = new Date();
+    var diffTime = now - start;
+    var diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    var el = document.getElementById('dayCounterNumber');
+    if (el) el.textContent = diffDays.toLocaleString();
+  }
+  updateDayCounter();
+  // Update at midnight-ish (every hour is fine, but we can also update on load)
+  setInterval(updateDayCounter, 3600000);
 
   /* ===================== THEME ===================== */
   function currentTheme(){ return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
@@ -1406,20 +1095,6 @@
     else document.documentElement.removeAttribute('data-theme');
     try { localStorage.setItem('polradTheme_v1', theme); } catch (e) {}
   }
-
-  /* ===================== WELCOME SCREEN ===================== */
-  function hideWelcomeScreen(selectedLang) {
-    if (selectedLang) setLanguage(selectedLang);
-    var ws = document.getElementById('welcome-screen');
-    ws.classList.add('fade-out');
-    setTimeout(function(){ ws.style.display = 'none'; }, 500);
-  }
-  document.getElementById('welcomeLangEn').addEventListener('click', function(){ hideWelcomeScreen('en'); });
-  document.getElementById('welcomeLangRu').addEventListener('click', function(){ hideWelcomeScreen('ru'); });
-  document.getElementById('welcomeAdminToggle').addEventListener('click', function(){
-    hideWelcomeScreen();
-    setTimeout(function(){ openPanel('admin'); }, 600);
-  });
 
   /* ===================== MAP ===================== */
   var LIVE_ROOT = 'https://raw.githubusercontent.com/polrad-ma/version/main/';
@@ -1476,7 +1151,6 @@
   map.createPane('citiesPane');    map.getPane('citiesPane').style.zIndex = 620;
   map.createPane('drawingsPane');  map.getPane('drawingsPane').style.zIndex = 650;
   map.createPane('markersPane');   map.getPane('markersPane').style.zIndex = 700;
-  map.createPane('adminPane');     map.getPane('adminPane').style.zIndex = 720;
 
   ['polyline', 'polygon', 'rectangle'].forEach(function(name) {
     var original = L[name];
@@ -2686,16 +2360,11 @@
     });
     var rp = document.getElementById('rulerPanel');
     if (rp && rp !== except) rp.classList.remove('open');
-    var ap = document.getElementById('adminPanel');
-    if (ap && ap !== except) ap.classList.remove('open');
     document.querySelectorAll('#sidebar .toolbar button').forEach(function(b){ b.classList.remove('active-toggle'); });
     setActiveTool(null);
   }
   function openPanel(name) {
-    var panel;
-    if (name === 'ruler') panel = document.getElementById('rulerPanel');
-    else if (name === 'admin') panel = document.getElementById('adminPanel');
-    else panel = document.getElementById('panel-' + name);
+    var panel = document.getElementById(name === 'ruler' ? 'rulerPanel' : 'panel-' + name);
     if (!panel) return;
     var isOpen = panel.classList.contains('open');
     closeAllPanels();
@@ -2705,12 +2374,10 @@
     if (trigger) trigger.classList.add('active-toggle');
     if (name === 'ruler') setActiveTool('ruler');
     else if (name === 'coords') setActiveTool('coords');
-    else if (name === 'admin') setActiveTool(null); // admin uses its own interaction
   }
   document.getElementById('btnToolRuler').addEventListener('click', function(){ openPanel('ruler'); });
   document.getElementById('btnToolDraw').addEventListener('click',  function(){ openPanel('draw'); });
   document.getElementById('btnToolCoord').addEventListener('click', function(){ openPanel('coords'); });
-  document.getElementById('btnToolAdmin').addEventListener('click', function(){ openPanel('admin'); });
   document.querySelectorAll('.panel-close-btn').forEach(function(btn){
     btn.addEventListener('click', function(){ closeAllPanels(); });
   });
@@ -2743,7 +2410,7 @@
     handle.addEventListener('pointerup', endDrag);
     handle.addEventListener('pointercancel', endDrag);
   }
-  ['panel-draw','panel-coords','rulerPanel','adminPanel'].forEach(function(id){
+  ['panel-draw','panel-coords','rulerPanel'].forEach(function(id){
     var el = document.getElementById(id);
     if (el) makePanelDraggable(el);
   });
@@ -2963,8 +2630,6 @@
     updateToolButtons();
     updateInstructions();
     document.body.classList.toggle('no-select-mode', !!activeTool);
-    // Deactivate admin drawing mode if another tool is selected
-    if (activeTool && adminState.drawingMode) cancelAdminDraw();
   }
   function resetDrawingState() {
     drawingPoints = [];
@@ -3206,355 +2871,6 @@ var russiaFlagIcon = L.icon({
     document.getElementById('draw-result').innerText = t('selectShape');
     if (is3DActive) updateOverlayImage();
   }
-
-  /* ===================== ADMIN TOOL — ZOOM BOXES ===================== */
-  var adminState = {
-    box1: null,      // L.Rectangle or null
-    box2: null,      // L.Rectangle or null
-    drawingMode: null, // 'box1' | 'box2' | null
-    dragStart: null, // latlng
-    tempBox: null,   // temporary rectangle during drawing
-    connectorLines: [], // array of L.Polyline
-    overlay: null,   // L.ImageOverlay
-    overlayActive: false,
-    color: '#ffd166' // default line color
-  };
-
-  var adminPanel = document.getElementById('adminPanel');
-  var adminStatusEl = document.getElementById('adminStatus');
-  var adminResultEl = document.getElementById('adminResult');
-  var adminDrawBox1Btn = document.getElementById('adminDrawBox1');
-  var adminDrawBox2Btn = document.getElementById('adminDrawBox2');
-  var adminGenerateBtn = document.getElementById('adminGenerate');
-  var adminClearBtn = document.getElementById('adminClear');
-  var adminBox2OverlayEl = document.getElementById('adminBox2Overlay');
-
-  // Admin color buttons
-  document.querySelectorAll('.admin-color-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      adminState.color = btn.dataset.color;
-      // Update active style
-      document.querySelectorAll('.admin-color-btn').forEach(function(b) {
-        b.style.borderColor = b === btn ? b.dataset.color : 'transparent';
-        b.style.background = b === btn ? b.dataset.color + '44' : b.dataset.color + '22';
-      });
-      // Update existing box lines and connectors if they exist
-      if (adminState.box1) adminState.box1.setStyle({ color: adminState.color });
-      if (adminState.box2) adminState.box2.setStyle({ color: adminState.color });
-      drawConnectorLines();
-    });
-  });
-
-  function updateAdminUI() {
-    if (!adminDrawBox1Btn) return;
-    if (adminState.drawingMode === 'box1') {
-      adminStatusEl.innerHTML = t('adminDrawHint');
-      adminDrawBox1Btn.classList.add('active-toggle');
-      adminDrawBox2Btn.classList.remove('active-toggle');
-      adminDrawBox2Btn.disabled = true;
-      adminGenerateBtn.disabled = true;
-    } else if (adminState.drawingMode === 'box2') {
-      adminStatusEl.innerHTML = t('adminDrawHint');
-      adminDrawBox2Btn.classList.add('active-toggle');
-      adminDrawBox1Btn.classList.remove('active-toggle');
-      adminDrawBox2Btn.disabled = false;
-      adminGenerateBtn.disabled = true;
-    } else {
-      adminDrawBox1Btn.classList.remove('active-toggle');
-      adminDrawBox2Btn.classList.remove('active-toggle');
-      if (!adminState.box1) {
-        adminStatusEl.innerHTML = t('adminStatusIdle');
-        adminDrawBox2Btn.disabled = true;
-        adminGenerateBtn.disabled = true;
-      } else if (!adminState.box2) {
-        adminStatusEl.innerHTML = t('adminStatusBox1');
-        adminDrawBox2Btn.disabled = false;
-        adminGenerateBtn.disabled = true;
-      } else {
-        adminStatusEl.innerHTML = t('adminStatusBox2');
-        adminDrawBox2Btn.disabled = false;
-        adminGenerateBtn.disabled = false;
-      }
-      if (adminState.overlayActive) {
-        adminResultEl.textContent = t('adminResultDone');
-        adminResultEl.style.color = 'var(--accent)';
-      } else if (!adminState.box1 && !adminState.box2) {
-        adminResultEl.textContent = t('adminResultIdle');
-        adminResultEl.style.color = 'var(--sub)';
-      }
-    }
-    adminResultEl.style.fontSize = '11px';
-    adminResultEl.style.marginTop = '6px';
-  }
-
-  function clearAdminShapes() {
-    if (adminState.box1) { map.removeLayer(adminState.box1); adminState.box1 = null; }
-    if (adminState.box2) { map.removeLayer(adminState.box2); adminState.box2 = null; }
-    if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-    if (adminState.overlay) { map.removeLayer(adminState.overlay); adminState.overlay = null; }
-    adminState.overlayActive = false;
-    adminState.connectorLines.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
-    adminState.connectorLines = [];
-    adminBox2OverlayEl.classList.remove('active');
-    adminBox2OverlayEl.style.display = 'none';
-  }
-
-  function cancelAdminDraw() {
-    if (adminState.drawingMode) {
-      adminState.drawingMode = null;
-      if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-      adminState.dragStart = null;
-      map.dragging.enable();
-      map.getContainer().style.cursor = '';
-      updateAdminUI();
-    }
-  }
-
-  function drawConnectorLines() {
-    // Remove old connectors
-    adminState.connectorLines.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
-    adminState.connectorLines = [];
-
-    if (!adminState.box1 || !adminState.box2) return;
-
-    var b1 = adminState.box1.getBounds();
-    var b2 = adminState.box2.getBounds();
-
-    // Get corners: box1 corners: NW, NE, SE, SW
-    var c1 = [
-      L.latLng(b1.getNorth(), b1.getWest()), // NW
-      L.latLng(b1.getNorth(), b1.getEast()), // NE
-      L.latLng(b1.getSouth(), b1.getEast()), // SE
-      L.latLng(b1.getSouth(), b1.getWest())  // SW
-    ];
-    var c2 = [
-      L.latLng(b2.getNorth(), b2.getWest()), // NW
-      L.latLng(b2.getNorth(), b2.getEast()), // NE
-      L.latLng(b2.getSouth(), b2.getEast()), // SE
-      L.latLng(b2.getSouth(), b2.getWest())  // SW
-    ];
-
-    // Draw 4 connecting lines
-    for (var i = 0; i < 4; i++) {
-      var line = L.polyline([c2[i], c1[i]], {
-        color: adminState.color,
-        weight: 2,
-        dashArray: '8 4',
-        pane: 'adminPane',
-        interactive: false
-      });
-      line.addTo(map);
-      adminState.connectorLines.push(line);
-    }
-  }
-
-  function createZoomOverlay() {
-    if (!adminState.box1 || !adminState.box2) return;
-
-    // Remove old overlay if exists
-    if (adminState.overlay) { map.removeLayer(adminState.overlay); adminState.overlay = null; }
-
-    // Capture the map as an image, then crop to box2 and scale up into box1
-    var mapEl = document.getElementById('map');
-    // Hide admin boxes and connectors temporarily to avoid capturing them in the snapshot
-    var box1Visible = adminState.box1 && map.hasLayer(adminState.box1);
-    var box2Visible = adminState.box2 && map.hasLayer(adminState.box2);
-    if (box1Visible) map.removeLayer(adminState.box1);
-    if (box2Visible) map.removeLayer(adminState.box2);
-    adminState.connectorLines.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
-
-    // Also hide temporary box
-    if (adminState.tempBox) map.removeLayer(adminState.tempBox);
-
-    // Capture the map
-    html2canvas(mapEl, {
-      useCORS: true,
-      allowTaint: true,
-      backgroundColor: null,
-      scale: 1,
-      logging: false
-    }).then(function(canvas) {
-      // Re-add shapes
-      if (box1Visible) adminState.box1.addTo(map);
-      if (box2Visible) adminState.box2.addTo(map);
-      drawConnectorLines();
-
-      // Now we have a canvas of the map. We need to map lat/lng to pixel coordinates.
-      // Get the bounds of the map container
-      var mapSize = map.getSize();
-      var mapBounds = map.getBounds();
-      var topLeft = map.latLngToContainerPoint(mapBounds.getNorthWest());
-      var bottomRight = map.latLngToContainerPoint(mapBounds.getSouthEast());
-
-      // Box2 bounds in pixels
-      var b2 = adminState.box2.getBounds();
-      var b2NW = map.latLngToContainerPoint(b2.getNorthWest());
-      var b2SE = map.latLngToContainerPoint(b2.getSouthEast());
-      var b2W = b2SE.x - b2NW.x;
-      var b2H = b2SE.y - b2NW.y;
-
-      // Ensure we have valid dimensions
-      if (b2W <= 0 || b2H <= 0) {
-        adminResultEl.textContent = 'Invalid Box 2 dimensions.';
-        return;
-      }
-
-      // Create a new canvas for the scaled image
-      var scaledCanvas = document.createElement('canvas');
-      // The overlay will be placed on Box1. We want the image from Box2 to fit into Box1.
-      // The aspect ratio of Box1 and Box2 may differ. We'll stretch to fit.
-      var b1 = adminState.box1.getBounds();
-      var b1NW = map.latLngToContainerPoint(b1.getNorthWest());
-      var b1SE = map.latLngToContainerPoint(b1.getSouthEast());
-      var b1W = b1SE.x - b1NW.x;
-      var b1H = b1SE.y - b1NW.y;
-
-      // We'll create an image that is the size of Box1 in pixels, scaled up from Box2.
-      // To avoid blurriness, we can use a higher resolution. We'll use 2x.
-      var scaleFactor = 2;
-      scaledCanvas.width = Math.max(1, Math.round(b1W * scaleFactor));
-      scaledCanvas.height = Math.max(1, Math.round(b1H * scaleFactor));
-      var sCtx = scaledCanvas.getContext('2d');
-      sCtx.imageSmoothingEnabled = true;
-      sCtx.imageSmoothingQuality = 'high';
-      // Draw the portion of the original canvas (which corresponds to Box2) scaled to fit.
-      // The original canvas is at scale 1 (device pixel ratio may be 1, but canvas is the size of map container).
-      // The map container size is mapSize.x by mapSize.y.
-      // The source rectangle: b2NW.x, b2NW.y, b2W, b2H
-      sCtx.drawImage(canvas, b2NW.x, b2NW.y, b2W, b2H, 0, 0, scaledCanvas.width, scaledCanvas.height);
-
-      // Convert to data URL
-      var dataUrl = scaledCanvas.toDataURL('image/png');
-
-      // Create image overlay on Box1
-      var overlay = L.imageOverlay(dataUrl, b1, {
-        opacity: 0.95,
-        interactive: false,
-        pane: 'adminPane'
-      }).addTo(map);
-
-      adminState.overlay = overlay;
-      adminState.overlayActive = true;
-
-      // Update admin UI
-      updateAdminUI();
-      adminResultEl.textContent = t('adminResultDone');
-      adminResultEl.style.color = 'var(--accent)';
-
-    }).catch(function(err) {
-      console.error('Admin capture failed:', err);
-      adminResultEl.textContent = 'Capture failed: ' + err.message;
-      adminResultEl.style.color = 'var(--accent2)';
-      // Re-add shapes
-      if (box1Visible) adminState.box1.addTo(map);
-      if (box2Visible) adminState.box2.addTo(map);
-      drawConnectorLines();
-    });
-  }
-
-  // Admin event listeners
-  adminDrawBox1Btn.addEventListener('click', function() {
-    if (adminState.drawingMode === 'box1') { cancelAdminDraw(); return; }
-    cancelAdminDraw();
-    adminState.drawingMode = 'box1';
-    adminState.dragStart = null;
-    map.dragging.disable();
-    map.getContainer().style.cursor = 'crosshair';
-    updateAdminUI();
-  });
-
-  adminDrawBox2Btn.addEventListener('click', function() {
-    if (!adminState.box1) { adminStatusEl.textContent = t('adminStatusIdle'); return; }
-    if (adminState.drawingMode === 'box2') { cancelAdminDraw(); return; }
-    cancelAdminDraw();
-    adminState.drawingMode = 'box2';
-    adminState.dragStart = null;
-    map.dragging.disable();
-    map.getContainer().style.cursor = 'crosshair';
-    updateAdminUI();
-  });
-
-  adminGenerateBtn.addEventListener('click', function() {
-    if (!adminState.box1 || !adminState.box2) return;
-    createZoomOverlay();
-  });
-
-  adminClearBtn.addEventListener('click', function() {
-    clearAdminShapes();
-    cancelAdminDraw();
-    adminState.drawingMode = null;
-    adminState.box1 = null;
-    adminState.box2 = null;
-    adminState.overlayActive = false;
-    adminBox2OverlayEl.classList.remove('active');
-    adminBox2OverlayEl.style.display = 'none';
-    updateAdminUI();
-    adminResultEl.textContent = t('adminResultIdle');
-    adminResultEl.style.color = 'var(--sub)';
-    map.dragging.enable();
-    map.getContainer().style.cursor = '';
-  });
-
-  // Map events for admin drawing
-  map.on('mousedown', function(e) {
-    if (!adminState.drawingMode) return;
-    if (e.originalEvent) e.originalEvent.preventDefault();
-    adminState.dragStart = e.latlng;
-    if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-    var color = adminState.drawingMode === 'box1' ? adminState.color : adminState.color;
-    adminState.tempBox = L.rectangle(L.latLngBounds(e.latlng, e.latlng), {
-      color: color, weight: 2, fillOpacity: 0.1, dashArray: '6 4', pane: 'adminPane'
-    }).addTo(map);
-  });
-
-  map.on('mousemove', function(e) {
-    if (!adminState.drawingMode || !adminState.dragStart) return;
-    var bounds = L.latLngBounds(adminState.dragStart, e.latlng);
-    adminState.tempBox.setBounds(bounds);
-  });
-
-  map.on('mouseup', function(e) {
-    if (!adminState.drawingMode || !adminState.dragStart) return;
-    var bounds = L.latLngBounds(adminState.dragStart, e.latlng);
-    // Check if the box is large enough
-    if (bounds.getNorth() - bounds.getSouth() < 0.001 || bounds.getEast() - bounds.getWest() < 0.001) {
-      // Too small, ignore
-      if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-      adminState.dragStart = null;
-      return;
-    }
-
-    var color = adminState.color;
-    var finalBox = L.rectangle(bounds, {
-      color: color, weight: 2, fillOpacity: 0.08, pane: 'adminPane'
-    }).addTo(map);
-
-    if (adminState.drawingMode === 'box1') {
-      if (adminState.box1) map.removeLayer(adminState.box1);
-      adminState.box1 = finalBox;
-    } else {
-      if (adminState.box2) map.removeLayer(adminState.box2);
-      adminState.box2 = finalBox;
-    }
-
-    if (adminState.tempBox) { map.removeLayer(adminState.tempBox); adminState.tempBox = null; }
-    adminState.dragStart = null;
-    adminState.drawingMode = null;
-    map.dragging.enable();
-    map.getContainer().style.cursor = '';
-    drawConnectorLines();
-    updateAdminUI();
-  });
-
-  // Handle escape key to cancel admin drawing
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && adminState.drawingMode) {
-      cancelAdminDraw();
-    }
-  });
-
-  // Update UI on load
-  updateAdminUI();
 
   /* ===================== BOOT ===================== */
   applyLanguage();
