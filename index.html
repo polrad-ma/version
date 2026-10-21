@@ -6,7 +6,6 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +41,6 @@
   </script>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
@@ -75,18 +73,6 @@
     #map3d.active{display:block;}
     #map3d canvas{cursor:grab;}
     #mapWrap > .leaflet-control-container{z-index:2;}
-
-    /* Minimap */
-    #minimap{
-      position:absolute; bottom:40px; right:14px; width:180px; height:120px;
-      border:2px solid var(--border); border-radius:8px; overflow:hidden;
-      z-index:3; box-shadow: 0 4px 14px #0008; background: var(--bg);
-      cursor: pointer;
-    }
-    #minimap .leaflet-control-attribution { display:none !important; }
-    @media (max-width: 700px) {
-      #minimap { width:120px; height:90px; bottom:70px; right:8px; }
-    }
 
     #crosshair{position:absolute;top:50%;left:50%;width:0;height:0;z-index:2;display:none;pointer-events:none;}
     #crosshair.active{display:block;}
@@ -138,6 +124,36 @@
       font-weight: 500;
       font-size: 11px;
     }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel2);
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      transition: color .15s, border-color .15s, background .15s;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--panel3); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--panel);
+    }
+    .tab-content { display: none; flex-direction: column; }
+    .tab-content.active { display: flex; }
 
     .toolbar{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px;}
 
@@ -487,24 +503,6 @@
     #comparisonPanel .comp-result .diff-blue { color: #5a82f0; font-weight: 700; }
     #comparisonPanel .comp-result .diff-neutral { color: var(--good); font-weight: 700; }
 
-    /* Weather */
-    #weatherPanel {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    #weatherPanel h3 {
-      font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub);
-      margin:0 0 8px;
-    }
-    #weatherPanel select {
-      width: 100%; background: var(--panel3); color: var(--text);
-      border: 1px solid var(--border); border-radius: 4px; padding: 5px 6px;
-      font-size: 11px; margin-bottom: 6px; font-family: inherit;
-    }
-    #weatherPanel .weather-updated {
-      font-size: 10px; color: var(--sub); margin-top: 4px;
-    }
-
     /* ===================== SITUATION ===================== */
     #summaryPanel{
       padding:10px 12px;
@@ -734,8 +732,7 @@
     body.screenshot-mode #advancePanel,
     body.screenshot-mode .floating-panel,
     body.screenshot-mode .leaflet-control-container,
-    body.screenshot-mode .legend-control,
-    body.screenshot-mode #minimap {
+    body.screenshot-mode .legend-control {
       visibility: hidden !important;
     }
     #screenshotCornerLabel {
@@ -791,7 +788,6 @@
   <div id="mapWrap">
     <div id="map"></div>
     <div id="map3d"></div>
-    <div id="minimap"></div>
     <div id="screenshotCornerLabel">POLRAD MAPPING</div>
     <div id="crosshair">
       <div class="ch-line ch-h"></div>
@@ -811,120 +807,126 @@
       </div>
     </div>
 
-    <div class="toolbar">
-      <button id="btnToolRuler" style="flex:1;" data-i18n-title="toolRulerTitle" title="Measure distance along a path">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><line x1="7" y1="8" x2="7" y2="11"/><line x1="11" y1="8" x2="11" y2="11"/><line x1="15" y1="8" x2="15" y2="11"/><line x1="19" y1="8" x2="19" y2="11"/></svg>
-        <span data-i18n="toolRuler">Ruler</span>
-      </button>
-      <button id="btnToolDraw" style="flex:1;" data-i18n-title="toolDrawTitle" title="Freehand sketch/annotate on the map">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        <span data-i18n="toolDraw">Draw</span>
-      </button>
-      <button id="btnToolCoord" style="flex:1;" data-i18n-title="toolCoordTitle" title="Click anywhere on the map to look up its coordinates">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
-        <span data-i18n="toolCoord">Coords</span>
-      </button>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="main" data-i18n="tabMain">Main</button>
+      <button class="tab-btn" data-tab="extra" data-i18n="tabExtra">Extra</button>
     </div>
 
-    <div class="overlay-section">
-      <h3 data-i18n="layersHeading">Layers</h3>
-      <div id="grouped-layer-container"></div>
-    </div>
+    <!-- ============ MAIN TAB ============ -->
+    <div id="tab-main" class="tab-content active">
 
-    <div class="overlay-section">
-      <h3 data-i18n="terrainHeading">Terrain</h3>
-      <div class="overlay-row">
-        <input type="checkbox" id="chkTerrain">
-        <label for="chkTerrain" data-i18n="terrainToggle">Elevation overlay</label>
-      </div>
-      <div class="overlay-sub" id="terrainOpts" style="display:none;">
-        <select id="terrainMode">
-          <option value="color" data-i18n="terrainColor">Color (hypsometric)</option>
-          <option value="bw" data-i18n="terrainBW">Black &amp; white</option>
-          <option value="black-transparent" data-i18n="terrainBlackTransparent">Black, transparent</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="weatherPanel">
-      <h3 data-i18n="weatherHeading">Weather</h3>
-      <select id="weatherLayerSelect">
-        <option value="none" data-i18n="weatherNone">None</option>
-        <option value="clouds" data-i18n="weatherClouds">Cloud cover (NASA GIBS)</option>
-        <option value="precipitation" data-i18n="weatherPrecip">Precipitation (OpenWeatherMap)</option>
-      </select>
-      <div class="weather-updated" id="weatherUpdatedLine" data-i18n="weatherUpdatedIdle">Off</div>
-    </div>
-
-    <div id="advancePanel" class="advance-in-sidebar">
-      <div class="advance-bar-label" data-i18n="advanceBarLabel">Advance</div>
-      <div id="advanceTextBox">
-        <span class="advance-placeholder" data-i18n="advancePlaceholder">No advance selected</span>
-        <span id="advanceAreaChip" class="neutral"></span>
-      </div>
-      <div id="advanceNavRow">
-        <button class="advance-nav-btn" id="btnAdvPrev" data-i18n-title="advancePrevTitle" title="Previous advance">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <div class="toolbar">
+        <button id="btnToolRuler" style="flex:1;" data-i18n-title="toolRulerTitle" title="Measure distance along a path">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><line x1="7" y1="8" x2="7" y2="11"/><line x1="11" y1="8" x2="11" y2="11"/><line x1="15" y1="8" x2="15" y2="11"/><line x1="19" y1="8" x2="19" y2="11"/></svg>
+          <span data-i18n="toolRuler">Ruler</span>
         </button>
-        <button id="advanceLockBtn" data-i18n-title="advanceLockTitle" title="Lock map position while navigating advances">
-          <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
-          <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <button id="btnToolDraw" style="flex:1;" data-i18n-title="toolDrawTitle" title="Freehand sketch/annotate on the map">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span data-i18n="toolDraw">Draw</span>
         </button>
-        <button class="advance-nav-btn" id="btnAdvNext" data-i18n-title="advanceNextTitle" title="Next advance">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        <button id="btnToolCoord" style="flex:1;" data-i18n-title="toolCoordTitle" title="Click anywhere on the map to look up its coordinates">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          <span data-i18n="toolCoord">Coords</span>
         </button>
       </div>
-      <div id="advanceDateText"></div>
-      <div id="advanceMetaLine">—</div>
 
-      <div class="advance-bar-label" style="margin-top:10px;margin-bottom:4px;" data-i18n="advanceCalendarLabel">Jump to a date</div>
-      <div id="advanceCalendar"></div>
-    </div>
-
-    <div id="advanceGroupsSection">
-      <h3>
-        <span data-i18n="groupsHeading">Advance groups</span>
-        <button class="group-add-btn" id="btnNewGroup" data-i18n="groupsNew">+ New</button>
-      </h3>
-      <div class="group-chip-row" id="groupChipRow">
-        <span style="font-size:11px;color:var(--sub);">No groups yet</span>
+      <div class="overlay-section">
+        <h3 data-i18n="layersHeading">Layers</h3>
+        <div id="grouped-layer-container"></div>
       </div>
-      <div style="display:flex;gap:6px;margin-top:6px;">
-        <select id="groupAssignSelect" style="flex:1;font-size:11px;padding:4px;background:var(--panel3);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;">
-          <option value="" data-i18n="groupsSelectCurrent">Select group…</option>
-        </select>
-        <button class="group-add-btn" id="btnAssignGroup" data-i18n="groupsAssign">Assign</button>
-      </div>
-    </div>
 
-    <div id="comparisonPanel">
-      <h3 data-i18n="comparisonHeading">Compare dates</h3>
-      <select id="compareDateA"><option value="">Date A…</option></select>
-      <select id="compareDateB"><option value="">Date B…</option></select>
-      <button id="btnCompare" data-i18n="comparisonRun" style="width:100%;margin-top:4px;font-size:11px;">Compare</button>
-      <div class="comp-result" id="compareResult" data-i18n="comparisonIdle">Pick two dates with updates since 20 Sep 2026.</div>
-    </div>
-
-    <div id="summaryPanel">
-      <div class="summary-title">
-        <span data-i18n="situationTitle">Situation</span>
-        <span class="info-icon" title="Net area change — positive from Russian advances counts red, positive from Ukrainian advances counts blue. When both happened, they cancel out.">i</span>
-      </div>
-      <div class="summary-grid">
-        <div class="summary-col">
-          <div class="summary-col-label" data-i18n="summaryLastDay">Last day</div>
-          <div class="summary-chip neutral" id="summaryLastDayChip">—</div>
+      <div class="overlay-section">
+        <h3 data-i18n="terrainHeading">Terrain</h3>
+        <div class="overlay-row">
+          <input type="checkbox" id="chkTerrain">
+          <label for="chkTerrain" data-i18n="terrainToggle">Elevation overlay</label>
         </div>
-        <div class="summary-col">
-          <div class="summary-col-label" data-i18n="summaryMonthStart">Since month start</div>
-          <div class="summary-chip neutral" id="summaryMonthChip">—</div>
+        <div class="overlay-sub" id="terrainOpts" style="display:none;">
+          <select id="terrainMode">
+            <option value="color" data-i18n="terrainColor">Color (hypsometric)</option>
+            <option value="bw" data-i18n="terrainBW">Black &amp; white</option>
+            <option value="black-transparent" data-i18n="terrainBlackTransparent">Black, transparent</option>
+          </select>
         </div>
       </div>
-      <div class="summary-updated" id="summaryUpdatedLine">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-        <span data-i18n="summaryUpdated">Updated</span>
-        <span id="summaryUpdatedDate">—</span>
+
+      <div id="summaryPanel">
+        <div class="summary-title">
+          <span data-i18n="situationTitle">Situation</span>
+          <span class="info-icon" title="Net area change — positive from Russian advances counts red, positive from Ukrainian advances counts blue. When both happened, they cancel out.">i</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-col">
+            <div class="summary-col-label" data-i18n="summaryLastDay">Last day</div>
+            <div class="summary-chip neutral" id="summaryLastDayChip">—</div>
+          </div>
+          <div class="summary-col">
+            <div class="summary-col-label" data-i18n="summaryMonthStart">Since month start</div>
+            <div class="summary-chip neutral" id="summaryMonthChip">—</div>
+          </div>
+        </div>
+        <div class="summary-updated" id="summaryUpdatedLine">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <span data-i18n="summaryUpdated">Updated</span>
+          <span id="summaryUpdatedDate">—</span>
+        </div>
       </div>
+
+    </div>
+
+    <!-- ============ EXTRA TAB ============ -->
+    <div id="tab-extra" class="tab-content">
+
+      <div id="advancePanel" class="advance-in-sidebar" style="display:block;border-bottom:1px solid var(--border);">
+        <div class="advance-bar-label" data-i18n="advanceBarLabel">Advance</div>
+        <div id="advanceTextBox">
+          <span class="advance-placeholder" data-i18n="advancePlaceholder">No advance selected</span>
+          <span id="advanceAreaChip" class="neutral"></span>
+        </div>
+        <div id="advanceNavRow">
+          <button class="advance-nav-btn" id="btnAdvPrev" data-i18n-title="advancePrevTitle" title="Previous advance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button id="advanceLockBtn" data-i18n-title="advanceLockTitle" title="Lock map position while navigating advances">
+            <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+            <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+          <button class="advance-nav-btn" id="btnAdvNext" data-i18n-title="advanceNextTitle" title="Next advance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="advanceDateText"></div>
+        <div id="advanceMetaLine">—</div>
+
+        <div class="advance-bar-label" style="margin-top:10px;margin-bottom:4px;" data-i18n="advanceCalendarLabel">Jump to a date</div>
+        <div id="advanceCalendar"></div>
+      </div>
+
+      <div id="advanceGroupsSection">
+        <h3>
+          <span data-i18n="groupsHeading">Advance groups</span>
+          <button class="group-add-btn" id="btnNewGroup" data-i18n="groupsNew">+ New</button>
+        </h3>
+        <div class="group-chip-row" id="groupChipRow">
+          <span style="font-size:11px;color:var(--sub);" data-i18n="groupsNoGroups">No groups yet</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <select id="groupAssignSelect" style="flex:1;font-size:11px;padding:4px;background:var(--panel3);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;">
+            <option value="" data-i18n="groupsSelectCurrent">Select group…</option>
+          </select>
+          <button class="group-add-btn" id="btnAssignGroup" data-i18n="groupsAssign">Assign</button>
+        </div>
+        <div style="font-size:10px;color:var(--sub);margin-top:6px;" data-i18n="groupsEditorNote">Groups are managed in the external editor. They are stored locally here for preview.</div>
+      </div>
+
+      <div id="comparisonPanel">
+        <h3 data-i18n="comparisonHeading">Compare dates</h3>
+        <select id="compareDateA"><option value="">Date A…</option></select>
+        <select id="compareDateB"><option value="">Date B…</option></select>
+        <button id="btnCompare" data-i18n="comparisonRun" style="width:100%;margin-top:4px;font-size:11px;">Compare</button>
+        <div class="comp-result" id="compareResult" data-i18n="comparisonIdle">Pick two dates with updates since 20 Sep 2026.</div>
+      </div>
+
     </div>
 
     <div class="credit-block">
@@ -932,7 +934,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-7l-5.5-6.9L4.2 22H1l8.1-9.3L1 2h7.2l5 6.3L18.9 2zm-1.2 18h1.7L6.4 4H4.6l13.1 16z"/></svg>
         @polrad_mapping_
       </a>
-      <span class="version-tag">v2.1-sandbox</span>
+      <span class="version-tag">v2.2-sandbox</span>
     </div>
   </div>
 
@@ -1021,6 +1023,7 @@
     en: {
       mapTitle: "Russo-Ukrainian War Map",
       mapSubtitle: "Polrad Mapping · sandbox",
+      tabMain: "Main", tabExtra: "Extra",
       toolRuler: "Ruler", toolDraw: "Draw", toolCoord: "Coords",
       toolRulerTitle: "Measure distance along a path",
       toolDrawTitle: "Freehand sketch/annotate on the map",
@@ -1083,6 +1086,7 @@
       groupsAssign: "Assign",
       groupsSelectCurrent: "Select group…",
       groupsNoGroups: "No groups yet",
+      groupsEditorNote: "Groups are managed in the external editor. They are stored locally here for preview.",
       comparisonHeading: "Compare dates",
       comparisonRun: "Compare",
       comparisonIdle: "Pick two dates with updates since 20 Sep 2026.",
@@ -1125,6 +1129,7 @@
     ru: {
       mapTitle: "Карта российско-украинской войны",
       mapSubtitle: "Polrad Mapping · песочница",
+      tabMain: "Основное", tabExtra: "Дополнительно",
       toolRuler: "Линейка", toolDraw: "Рисовать", toolCoord: "Координаты",
       toolRulerTitle: "Измерить расстояние по пути",
       toolDrawTitle: "Рисование/аннотирование на карте от руки",
@@ -1187,6 +1192,7 @@
       groupsAssign: "Добавить",
       groupsSelectCurrent: "Выберите группу…",
       groupsNoGroups: "Групп пока нет",
+      groupsEditorNote: "Группы управляются во внешнем редакторе. Здесь они хранятся локально для предпросмотра.",
       comparisonHeading: "Сравнить даты",
       comparisonRun: "Сравнить",
       comparisonIdle: "Выберите две даты с обновлениями после 20 сен 2026.",
@@ -1273,10 +1279,10 @@
      DAY COUNTER — includes Feb 24 (day 1)
      ========================================================= */
   function updateDayCounter() {
-    var start = Date.UTC(2022, 1, 24); // Feb 24, 2022 UTC
+    var start = Date.UTC(2022, 1, 24);
     var now = new Date();
     var nowUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-    var diffDays = Math.floor((nowUtc - start) / 86400000) + 1; // +1 so Feb 24 = day 1
+    var diffDays = Math.floor((nowUtc - start) / 86400000) + 1;
     var el = document.getElementById('dayCounterNumber');
     if (el) el.textContent = diffDays.toLocaleString();
   }
@@ -1292,6 +1298,19 @@
     else document.documentElement.removeAttribute('data-theme');
     try { localStorage.setItem('polradTheme_v1', theme); } catch (e) {}
   }
+
+  /* =========================================================
+     TABS
+     ========================================================= */
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tab = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
 
   /* =========================================================
      MAP
@@ -1341,7 +1360,7 @@
 
   L.control.scale({ position: 'bottomleft', metric: true, imperial: true, maxWidth: 150 }).addTo(map);
 
-  // Panes — Z-ORDER fixed: russia < ua_territory < grayzone < towns < forts < cities < drawings
+  // Panes — fixed visual order
   map.createPane('weatherPane');   map.getPane('weatherPane').style.zIndex = 350;
   map.createPane('terrainPane');   map.getPane('terrainPane').style.zIndex = 400;
   map.createPane('territoryPane'); map.getPane('territoryPane').style.zIndex = 420;
@@ -1360,40 +1379,6 @@
       return original(shape, opts);
     };
   });
-
-  /* =========================================================
-     MINIMAP
-     ========================================================= */
-  var miniMapEl = document.getElementById('minimap');
-  var miniMap = L.map(miniMapEl, {
-    center: map.getCenter(),
-    zoom: 4,
-    zoomControl: false,
-    attributionControl: false,
-    dragging: false,
-    scrollWheelZoom: false,
-    doubleClickZoom: false,
-    boxZoom: false,
-    keyboard: false,
-    touchZoom: false
-  });
-  L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    { maxZoom: 19 }
-  ).addTo(miniMap);
-  var miniViewRect = L.rectangle(map.getBounds(), {
-    color: '#ffd166', weight: 1.5, fillOpacity: 0.08, interactive: false
-  }).addTo(miniMap);
-
-  miniMap.on('click', function(e) {
-    map.setView(e.latlng, map.getZoom());
-  });
-
-  function syncMinimap() {
-    miniViewRect.setBounds(map.getBounds());
-    miniMap.setView(map.getCenter(), Math.max(3, Math.min(6, map.getZoom() - 3)), { animate: false });
-  }
-  map.on('moveend zoomend', syncMinimap);
 
   /* =========================================================
      CROSSHAIR
@@ -1491,7 +1476,7 @@
       panel.classList.remove('advance-in-bar');
       panel.classList.add('advance-in-sidebar');
     }
-    setTimeout(function(){ map.invalidateSize(); miniMap.invalidateSize(); }, 260);
+    setTimeout(function(){ map.invalidateSize(); }, 260);
   }
 
   /* =========================================================
@@ -1646,7 +1631,7 @@
         document.documentElement.setAttribute('data-device', next);
         try { localStorage.setItem('polradDevice_v1', next); } catch (e) {}
         render();
-        setTimeout(function(){ map.invalidateSize(); miniMap.invalidateSize(); }, 60);
+        setTimeout(function(){ map.invalidateSize(); }, 60);
       });
       L.DomEvent.disableClickPropagation(btn);
       return btn;
@@ -1655,7 +1640,7 @@
   map.addControl(new DeviceControl());
 
   /* =========================================================
-     WEATHER OVERLAY
+     WEATHER (as a layer)
      ========================================================= */
   var weatherLayers = {
     clouds: null,
@@ -1664,7 +1649,6 @@
   var currentWeatherKey = 'none';
 
   function setWeatherLayer(key) {
-    // Remove existing
     Object.keys(weatherLayers).forEach(function(k){
       if (weatherLayers[k] && map.hasLayer(weatherLayers[k])) map.removeLayer(weatherLayers[k]);
     });
@@ -1695,8 +1679,6 @@
         if (r) r.addEventListener('click', function(e){ e.preventDefault(); refreshWeather(); });
       }, 0);
     } else if (key === 'precipitation') {
-      // OpenWeatherMap free tile layer — replace "YOUR_KEY" with a real API key for production.
-      // For a demo we use the publicly-available (but rate-limited) OWM tile server with a placeholder.
       if (!weatherLayers.precipitation) {
         weatherLayers.precipitation = L.tileLayer(
           'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
@@ -1725,14 +1707,11 @@
     }
   }
 
-  document.getElementById('weatherLayerSelect').addEventListener('change', function(e){
-    setWeatherLayer(e.target.value);
-  });
   // Auto-refresh weather every 10 minutes if active
   setInterval(function(){ if (currentWeatherKey !== 'none') refreshWeather(); }, 600000);
 
   /* =========================================================
-     LAYERS (fixed order)
+     LAYERS (fixed order, weather is now a layer too)
      ========================================================= */
   var mainLayers = {};
   var extraLayers = {};
@@ -1909,8 +1888,6 @@
     });
   }
 
-  // Load in the desired order (russia → ua_territory → grayzone → towns → forts)
-  // The pane z-indexes handle visual stacking.
   layerFiles.forEach(function(layerInfo){
     var url = (layerInfo.liveRoot || '') + layerInfo.file;
     fetchGeoJSON(url)
@@ -1932,7 +1909,6 @@
     if (!container) return;
     container.innerHTML = '';
 
-    // Desired order: russia → ua_territory → grayzone → towns → forts → cities
     var order = ['russia', 'ua_territory', 'grayzone', 'towns', 'forts'];
     order.forEach(function(name){
       if (!mainLayers[name]) return;
@@ -1958,6 +1934,47 @@
       container.appendChild(row);
     });
 
+    // Weather layer row (as a layer, not a panel)
+    var weatherRow = document.createElement('div');
+    weatherRow.className = 'overlay-row';
+    var weatherCb = document.createElement('input');
+    weatherCb.type = 'checkbox';
+    weatherCb.checked = currentWeatherKey !== 'none';
+    weatherCb.addEventListener('change', function(){
+      setWeatherLayer(weatherCb.checked ? 'clouds' : 'none');
+    });
+    var weatherLbl = document.createElement('label');
+    weatherLbl.textContent = t('weatherHeading');
+    weatherLbl.addEventListener('click', function(){
+      weatherCb.checked = !weatherCb.checked;
+      setWeatherLayer(weatherCb.checked ? 'clouds' : 'none');
+    });
+    weatherRow.appendChild(weatherCb);
+    weatherRow.appendChild(weatherLbl);
+    container.appendChild(weatherRow);
+
+    // Weather mode select (shown only if weather enabled)
+    var weatherSub = document.createElement('div');
+    weatherSub.className = 'overlay-sub';
+    weatherSub.id = 'weatherModeSub';
+    weatherSub.style.display = currentWeatherKey !== 'none' ? 'block' : 'none';
+    var weatherModeSel = document.createElement('select');
+    weatherModeSel.id = 'weatherMode';
+    [['clouds', t('weatherClouds')], ['precipitation', t('weatherPrecip')]].forEach(function(pair){
+      var o = document.createElement('option');
+      o.value = pair[0]; o.textContent = pair[1];
+      if (currentWeatherKey === pair[0]) o.selected = true;
+      weatherModeSel.appendChild(o);
+    });
+    weatherModeSel.addEventListener('change', function(e){
+      setWeatherLayer(e.target.value);
+    });
+    weatherSub.appendChild(weatherModeSel);
+    container.appendChild(weatherSub);
+    weatherModeSel.addEventListener('change', function(){
+      weatherSub.style.display = 'block';
+    });
+
     // Cities last
     var cityRow = document.createElement('div');
     cityRow.className = 'overlay-row';
@@ -1974,6 +1991,10 @@
     cityRow.appendChild(cityCb);
     cityRow.appendChild(cityLbl);
     container.appendChild(cityRow);
+
+    // Show weather sub if active
+    var sub = document.getElementById('weatherModeSub');
+    if (sub) sub.style.display = currentWeatherKey !== 'none' ? 'block' : 'none';
   }
 
   /* =========================================================
@@ -2229,9 +2250,9 @@
   var summaryMonthChip = document.getElementById('summaryMonthChip');
   var summaryUpdatedDate = document.getElementById('summaryUpdatedDate');
 
-  // Groups stored in localStorage
+  // Groups stored in localStorage (to be replaced with editor API later)
   var GROUPS_STORAGE_KEY = 'polradAdvanceGroups_v1';
-  var advanceGroups = []; // [{id, name, advanceDates: []}]
+  var advanceGroups = [];
   try {
     var raw = localStorage.getItem(GROUPS_STORAGE_KEY);
     if (raw) advanceGroups = JSON.parse(raw);
@@ -2365,15 +2386,12 @@
       el.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--sub);">No advances loaded.</div>';
       return;
     }
-    // Find the date range from advances
     var dates = advances.map(function(a){ return a.date; }).filter(Boolean).sort();
     var first = dates[0], last = dates[dates.length - 1];
-    // Build a map of date -> advance index (first occurrence)
     var dateMap = {};
     advances.forEach(function(a, i){
       if (!dateMap[a.date]) dateMap[a.date] = i;
     });
-    // Months from first to last (inclusive)
     var startD = new Date(first + 'T00:00:00Z');
     var endD = new Date(last + 'T00:00:00Z');
     var html = '';
@@ -2383,12 +2401,10 @@
       var y = cursor.getUTCFullYear();
       var m = cursor.getUTCMonth();
       html += '<div class="cal-month-label">' + monthNames[m] + ' ' + y + '</div>';
-      // Days of week header
       var dow = ['M','T','W','T','F','S','S'];
       dow.forEach(function(d){ html += '<div class="cal-header">' + d + '</div>'; });
-      // First day of month, adjust to Monday start
       var firstOfMonth = new Date(Date.UTC(y, m, 1));
-      var startDow = (firstOfMonth.getUTCDay() + 6) % 7; // Mon=0
+      var startDow = (firstOfMonth.getUTCDay() + 6) % 7;
       for (var i = 0; i < startDow; i++) html += '<div></div>';
       var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
       for (var d = 1; d <= daysInMonth; d++) {
@@ -2426,7 +2442,6 @@
           activeGroupId = (activeGroupId === g.id) ? null : g.id;
           renderGroupChips();
           if (activeGroupId) {
-            // Jump to first advance in group
             var group = advanceGroups.find(function(x){ return x.id === activeGroupId; });
             if (group && group.advanceDates.length) {
               var d = group.advanceDates[0];
@@ -2438,7 +2453,6 @@
         row.appendChild(chip);
       });
     }
-    // Update assign select
     var sel = document.getElementById('groupAssignSelect');
     if (sel) {
       var current = sel.value;
@@ -2483,7 +2497,6 @@
     var selA = document.getElementById('compareDateA');
     var selB = document.getElementById('compareDateB');
     if (!selA || !selB) return;
-    // Only dates with snapshots since 2026-09-20
     var minDate = '2026-09-20';
     var validDates = [];
     advances.forEach(function(a){
@@ -2512,21 +2525,17 @@
     if (!dA || !dB) { out.textContent = t('comparisonIdle'); return; }
     if (dA === dB) { out.textContent = 'Pick two different dates.'; return; }
     out.textContent = t('comparisonLoading');
-    // Find advances for each date
     var aA = advances.find(function(a){ return a.date === dA; });
     var aB = advances.find(function(a){ return a.date === dB; });
     if (!aA || !aB || !aA.snapshot || !aB.snapshot) {
       out.textContent = t('comparisonNoData');
       return;
     }
-    // Load both snapshots
     Promise.all([
       fetchGeoJSON(LIVE_ROOT + aA.snapshot),
       fetchGeoJSON(LIVE_ROOT + aB.snapshot)
     ]).then(function(results){
       var snapA = results[0], snapB = results[1];
-      // For each swappable layer, compute difference
-      // We'll compute total area of russia layer in each snapshot
       function totalArea(snap, key) {
         var data = snap[key];
         if (!data) return 0;
@@ -2712,7 +2721,7 @@
   });
 
   /* =========================================================
-     RULER (also handles polygon-style area)
+     RULER (also handles closed area measurement)
      ========================================================= */
   var rulerPoints = [];
   var rulerClosed = false;
@@ -2788,9 +2797,6 @@
     redrawRuler();
   }
   document.getElementById('btnRulerClear').addEventListener('click', rulerClear);
-
-  // The ruler fires on click when active
-  // (handled in the global map click below along with other tools)
 
   /* =========================================================
      SEARCH
@@ -2928,7 +2934,6 @@
     updateToolButtons();
     updateInstructions();
     document.body.classList.toggle('no-select-mode', !!activeTool);
-    // After a tool is deactivated, ensure the map is interactive
     if (!activeTool) {
       map.dragging.enable();
       map.getContainer().style.cursor = '';
@@ -2955,7 +2960,6 @@
     else drawMsg.innerText = t('selectShape');
   }
 
-  // Mouse handlers for freehand drawing
   map.on('mousedown', function(e){
     if (activeTool !== 'freehand' && activeTool !== 'dashed-freehand' &&
         activeTool !== 'freehand-arrow' && activeTool !== 'dashed-freehand-arrow') return;
@@ -3025,25 +3029,14 @@
     document.getElementById('coords-result').innerHTML = 'Lat: ' + latText + ', Lng: ' + lngText;
   }
 
-  // Main map click handler — handles ruler, coords, line, rectangle, flags, arrows
-  // (Freehand handled above via mousedown/move/up)
   map.on('click', function(e){
     if (!activeTool) return;
-
-    // --- Ruler ---
-    if (activeTool === 'ruler') {
-      rulerAddPoint(e.latlng);
-      return;
-    }
-
-    // --- Coords ---
+    if (activeTool === 'ruler') { rulerAddPoint(e.latlng); return; }
     if (activeTool === 'coords') {
       if (map._coordinateClickHandled) { map._coordinateClickHandled = false; return; }
       selectCoordinate(e.latlng);
       return;
     }
-
-    // --- Line / dashed line ---
     if (activeTool === 'line' || activeTool === 'dashed-line') {
       drawingPoints.push(e.latlng);
       if (previewLayer) map.removeLayer(previewLayer);
@@ -3052,8 +3045,6 @@
       previewLayer = L.polyline(drawingPoints, options).addTo(map);
       return;
     }
-
-    // --- Rectangle ---
     if (activeTool === 'rectangle') {
       if (drawingPoints.length === 0) {
         drawingPoints.push(e.latlng);
@@ -3069,8 +3060,6 @@
       }
       return;
     }
-
-    // --- Flags ---
     if (activeTool === 'flag-ua' || activeTool === 'flag-ru') {
       var flagIcon = activeTool === 'flag-ua' ? ukraineFlagIcon : russiaFlagIcon;
       var flagLabel = activeTool === 'flag-ua' ? 'Ukraine flag' : 'Russia flag';
@@ -3079,8 +3068,6 @@
       userDrawings.addLayer(flagMarker);
       return;
     }
-
-    // --- Arrow ---
     if (activeTool === 'arrow' || activeTool === 'dashed-arrow') {
       if (drawingPoints.length === 0) {
         drawingPoints.push(e.latlng);
@@ -3269,7 +3256,6 @@
     setTimeout(function(){ res.innerText = t('selectShape'); }, 2500);
   }
 
-  // On load, restore drawings from URL hash
   (function restoreFromHash() {
     try {
       var h = location.hash;
@@ -3291,7 +3277,6 @@
     mapEl.addEventListener('touchstart', function(e){
       touchCount = e.touches.length;
       if (touchCount >= 2 && activeTool) {
-        // Temporarily allow panning even while a drawing tool is active
         map.dragging.enable();
       }
     }, { passive: true });
@@ -3307,7 +3292,7 @@
      BOOT
      ========================================================= */
   applyLanguage();
-  setTimeout(function(){ map.invalidateSize(); miniMap.invalidateSize(); }, 200);
+  setTimeout(function(){ map.invalidateSize(); }, 200);
 
 </script>
 </body>
