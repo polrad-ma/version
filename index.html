@@ -450,7 +450,7 @@
       padding: 2px 0;
     }
 
-    /* Groups editor */
+    /* Groups */
     #advanceGroupsSection{
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
@@ -480,6 +480,34 @@
       cursor: pointer;
     }
     .group-add-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Weather (EXTRA tab) */
+    #weatherPanel {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    #weatherPanel h3 {
+      font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub);
+      margin:0 0 8px;
+    }
+    .weather-row {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+    .weather-row label { flex: 1; cursor: pointer; }
+    .weather-row input[type=checkbox] { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+    .weather-row input[type=range] { width: 60px; cursor: pointer; }
+    .weather-updated {
+      font-size: 10px; color: var(--sub); margin-top: 4px;
+    }
+    .weather-controls {
+      display: flex; gap: 6px; margin-top: 6px;
+    }
+    .weather-controls select {
+      flex: 1; background: var(--panel3); color: var(--text);
+      border: 1px solid var(--border); border-radius: 4px; padding: 4px;
+      font-size: 10.5px; font-family: inherit;
+    }
 
     /* Comparison */
     #comparisonPanel {
@@ -778,6 +806,12 @@
       width:calc(100vw - 24px);
       bottom:12px;
     }
+
+    /* Comparison overlay on the map */
+    .comparison-diff-pane {
+      opacity: 0.55;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -877,31 +911,6 @@
     <!-- ============ EXTRA TAB ============ -->
     <div id="tab-extra" class="tab-content">
 
-      <div id="advancePanel" class="advance-in-sidebar" style="display:block;border-bottom:1px solid var(--border);">
-        <div class="advance-bar-label" data-i18n="advanceBarLabel">Advance</div>
-        <div id="advanceTextBox">
-          <span class="advance-placeholder" data-i18n="advancePlaceholder">No advance selected</span>
-          <span id="advanceAreaChip" class="neutral"></span>
-        </div>
-        <div id="advanceNavRow">
-          <button class="advance-nav-btn" id="btnAdvPrev" data-i18n-title="advancePrevTitle" title="Previous advance">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <button id="advanceLockBtn" data-i18n-title="advanceLockTitle" title="Lock map position while navigating advances">
-            <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
-            <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          </button>
-          <button class="advance-nav-btn" id="btnAdvNext" data-i18n-title="advanceNextTitle" title="Next advance">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-        <div id="advanceDateText"></div>
-        <div id="advanceMetaLine">—</div>
-
-        <div class="advance-bar-label" style="margin-top:10px;margin-bottom:4px;" data-i18n="advanceCalendarLabel">Jump to a date</div>
-        <div id="advanceCalendar"></div>
-      </div>
-
       <div id="advanceGroupsSection">
         <h3>
           <span data-i18n="groupsHeading">Advance groups</span>
@@ -916,7 +925,45 @@
           </select>
           <button class="group-add-btn" id="btnAssignGroup" data-i18n="groupsAssign">Assign</button>
         </div>
-        <div style="font-size:10px;color:var(--sub);margin-top:6px;" data-i18n="groupsEditorNote">Groups are managed in the external editor. They are stored locally here for preview.</div>
+      </div>
+
+      <div id="weatherPanel">
+        <h3 data-i18n="weatherHeading">Weather</h3>
+        <div class="weather-row">
+          <input type="checkbox" id="wClouds">
+          <label for="wClouds" data-i18n="weatherClouds">Cloud cover</label>
+          <input type="range" id="wCloudsOpacity" min="0" max="100" value="60" title="Opacity">
+        </div>
+        <div class="weather-row">
+          <input type="checkbox" id="wPrecip">
+          <label for="wPrecip" data-i18n="weatherPrecip">Precipitation</label>
+          <input type="range" id="wPrecipOpacity" min="0" max="100" value="70" title="Opacity">
+        </div>
+        <div class="weather-row">
+          <input type="checkbox" id="wWind">
+          <label for="wWind" data-i18n="weatherWind">Wind speed</label>
+          <input type="range" id="wWindOpacity" min="0" max="100" value="60" title="Opacity">
+        </div>
+        <div class="weather-row">
+          <input type="checkbox" id="wTemp">
+          <label for="wTemp" data-i18n="weatherTemp">Temperature</label>
+          <input type="range" id="wTempOpacity" min="0" max="100" value="60" title="Opacity">
+        </div>
+        <div class="weather-row">
+          <input type="checkbox" id="wPressure">
+          <label for="wPressure" data-i18n="weatherPressure">Pressure</label>
+          <input type="range" id="wPressureOpacity" min="0" max="100" value="60" title="Opacity">
+        </div>
+        <div class="weather-controls">
+          <select id="weatherRefreshSelect">
+            <option value="0" data-i18n="weatherRefreshOff">Refresh: off</option>
+            <option value="300000" data-i18n="weatherRefresh5">Refresh: 5 min</option>
+            <option value="600000" selected data-i18n="weatherRefresh10">Refresh: 10 min</option>
+            <option value="1800000" data-i18n="weatherRefresh30">Refresh: 30 min</option>
+          </select>
+          <button id="btnRefreshWeather" class="small" data-i18n="weatherRefreshNow">Refresh now</button>
+        </div>
+        <div class="weather-updated" id="weatherUpdatedLine" data-i18n="weatherUpdatedIdle">Off</div>
       </div>
 
       <div id="comparisonPanel">
@@ -925,6 +972,7 @@
         <select id="compareDateB"><option value="">Date B…</option></select>
         <button id="btnCompare" data-i18n="comparisonRun" style="width:100%;margin-top:4px;font-size:11px;">Compare</button>
         <div class="comp-result" id="compareResult" data-i18n="comparisonIdle">Pick two dates with updates since 20 Sep 2026.</div>
+        <button id="btnClearCompare" class="small" data-i18n="comparisonClear" style="width:100%;margin-top:6px;display:none;">Clear comparison</button>
       </div>
 
     </div>
@@ -934,7 +982,7 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-7l-5.5-6.9L4.2 22H1l8.1-9.3L1 2h7.2l5 6.3L18.9 2zm-1.2 18h1.7L6.4 4H4.6l13.1 16z"/></svg>
         @polrad_mapping_
       </a>
-      <span class="version-tag">v2.2-sandbox</span>
+      <span class="version-tag">v2.3-sandbox</span>
     </div>
   </div>
 
@@ -1035,9 +1083,16 @@
       terrainBW: "Black & white",
       terrainBlackTransparent: "Black, transparent",
       weatherHeading: "Weather",
-      weatherNone: "None",
-      weatherClouds: "Cloud cover (NASA GIBS)",
-      weatherPrecip: "Precipitation (OpenWeatherMap)",
+      weatherClouds: "Cloud cover",
+      weatherPrecip: "Precipitation",
+      weatherWind: "Wind speed",
+      weatherTemp: "Temperature",
+      weatherPressure: "Pressure",
+      weatherRefreshOff: "Refresh: off",
+      weatherRefresh5: "Refresh: 5 min",
+      weatherRefresh10: "Refresh: 10 min",
+      weatherRefresh30: "Refresh: 30 min",
+      weatherRefreshNow: "Refresh now",
       weatherUpdatedIdle: "Off",
       weatherUpdatedAt: "Updated",
       searchPlaceholder: "Search place or coordinates…",
@@ -1080,18 +1135,21 @@
       advanceNextTitle: "Next advance",
       advanceLockTitle: "Lock map position while navigating advances",
       advanceUnlockTitle: "Unlock — clicking again will let the map move freely",
-      advanceCalendarLabel: "Jump to a date",
       groupsHeading: "Advance groups",
       groupsNew: "+ New",
       groupsAssign: "Assign",
       groupsSelectCurrent: "Select group…",
       groupsNoGroups: "No groups yet",
-      groupsEditorNote: "Groups are managed in the external editor. They are stored locally here for preview.",
       comparisonHeading: "Compare dates",
       comparisonRun: "Compare",
       comparisonIdle: "Pick two dates with updates since 20 Sep 2026.",
       comparisonNoData: "No snapshot data for one of the dates.",
       comparisonLoading: "Loading snapshots…",
+      comparisonClear: "Clear comparison",
+      comparisonResult: "Difference between {a} and {b}",
+      comparisonGained: "Gained by Russia",
+      comparisonLost: "Lost by Russia",
+      comparisonNet: "Net change",
       situationTitle: "Situation",
       summaryLastDay: "Last day",
       summaryMonthStart: "Since month start",
@@ -1141,9 +1199,16 @@
       terrainBW: "Чёрно-белый",
       terrainBlackTransparent: "Чёрный, прозрачный",
       weatherHeading: "Погода",
-      weatherNone: "Нет",
-      weatherClouds: "Облачность (NASA GIBS)",
-      weatherPrecip: "Осадки (OpenWeatherMap)",
+      weatherClouds: "Облачность",
+      weatherPrecip: "Осадки",
+      weatherWind: "Скорость ветра",
+      weatherTemp: "Температура",
+      weatherPressure: "Давление",
+      weatherRefreshOff: "Обновление: выкл.",
+      weatherRefresh5: "Обновление: 5 мин",
+      weatherRefresh10: "Обновление: 10 мин",
+      weatherRefresh30: "Обновление: 30 мин",
+      weatherRefreshNow: "Обновить сейчас",
       weatherUpdatedIdle: "Выкл.",
       weatherUpdatedAt: "Обновлено",
       searchPlaceholder: "Поиск места или координат…",
@@ -1186,18 +1251,21 @@
       advanceNextTitle: "Следующее продвижение",
       advanceLockTitle: "Заблокировать положение карты при навигации по продвижениям",
       advanceUnlockTitle: "Разблокировать — повторное нажатие позволит свободно двигать карту",
-      advanceCalendarLabel: "Перейти к дате",
       groupsHeading: "Группы продвижений",
       groupsNew: "+ Новая",
       groupsAssign: "Добавить",
       groupsSelectCurrent: "Выберите группу…",
       groupsNoGroups: "Групп пока нет",
-      groupsEditorNote: "Группы управляются во внешнем редакторе. Здесь они хранятся локально для предпросмотра.",
       comparisonHeading: "Сравнить даты",
       comparisonRun: "Сравнить",
       comparisonIdle: "Выберите две даты с обновлениями после 20 сен 2026.",
       comparisonNoData: "Нет данных снимка для одной из дат.",
       comparisonLoading: "Загрузка снимков…",
+      comparisonClear: "Очистить сравнение",
+      comparisonResult: "Разница между {a} и {b}",
+      comparisonGained: "Получено Россией",
+      comparisonLost: "Потеряно Россией",
+      comparisonNet: "Чистое изменение",
       situationTitle: "Обстановка",
       summaryLastDay: "Последний день",
       summaryMonthStart: "С начала месяца",
@@ -1371,6 +1439,7 @@
   map.createPane('citiesPane');    map.getPane('citiesPane').style.zIndex = 470;
   map.createPane('drawingsPane');  map.getPane('drawingsPane').style.zIndex = 650;
   map.createPane('markersPane');   map.getPane('markersPane').style.zIndex = 700;
+  map.createPane('comparePane');   map.getPane('comparePane').style.zIndex = 480;
 
   ['polyline', 'polygon', 'rectangle'].forEach(function(name) {
     var original = L[name];
@@ -1640,78 +1709,148 @@
   map.addControl(new DeviceControl());
 
   /* =========================================================
-     WEATHER (as a layer)
+     WEATHER (EXTRA tab)
      ========================================================= */
   var weatherLayers = {
     clouds: null,
-    precipitation: null
+    precipitation: null,
+    wind: null,
+    temperature: null,
+    pressure: null
   };
-  var currentWeatherKey = 'none';
+  var weatherUpdatedTimer = null;
+  var weatherRefreshInterval = 600000; // 10 min
 
-  function setWeatherLayer(key) {
-    Object.keys(weatherLayers).forEach(function(k){
-      if (weatherLayers[k] && map.hasLayer(weatherLayers[k])) map.removeLayer(weatherLayers[k]);
-    });
-    currentWeatherKey = key;
-    var updatedEl = document.getElementById('weatherUpdatedLine');
-    if (key === 'none') {
-      updatedEl.textContent = t('weatherUpdatedIdle');
-      updatedEl.style.color = 'var(--sub)';
+  var weatherSources = {
+    clouds: function(opacity) {
+      return L.tileLayer(
+        'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{time}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
+        { tileSize: 256, maxZoom: 9, opacity: opacity, pane: 'weatherPane', attribution: 'NASA GIBS',
+          time: new Date().toISOString().slice(0, 10) }
+      );
+    },
+    precipitation: function(opacity) {
+      return L.tileLayer(
+        'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
+        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
+          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
+      );
+    },
+    wind: function(opacity) {
+      return L.tileLayer(
+        'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
+        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
+          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
+      );
+    },
+    temperature: function(opacity) {
+      return L.tileLayer(
+        'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
+        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
+          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
+      );
+    },
+    pressure: function(opacity) {
+      return L.tileLayer(
+        'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
+        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
+          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
+      );
+    }
+  };
+
+  function toggleWeatherLayer(key, enabled) {
+    var opacityInput = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
+    var opacity = opacityInput ? parseInt(opacityInput.value, 10) / 100 : 0.6;
+    if (enabled) {
+      if (weatherLayers[key]) {
+        map.removeLayer(weatherLayers[key]);
+      }
+      weatherLayers[key] = weatherSources[key](opacity);
+      weatherLayers[key].addTo(map);
+    } else {
+      if (weatherLayers[key]) {
+        map.removeLayer(weatherLayers[key]);
+        weatherLayers[key] = null;
+      }
+    }
+    updateWeatherTimestamp();
+  }
+
+  function updateWeatherTimestamp() {
+    var el = document.getElementById('weatherUpdatedLine');
+    if (!el) return;
+    var anyActive = Object.keys(weatherLayers).some(function(k){ return weatherLayers[k]; });
+    if (!anyActive) {
+      el.textContent = t('weatherUpdatedIdle');
+      el.style.color = 'var(--sub)';
       return;
     }
-    if (key === 'clouds') {
-      if (!weatherLayers.clouds) {
-        weatherLayers.clouds = L.tileLayer(
-          'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{time}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
-          {
-            tileSize: 256, maxZoom: 9, opacity: 0.6,
-            pane: 'weatherPane', attribution: 'NASA GIBS',
-            time: new Date().toISOString().slice(0, 10)
-          }
-        );
+    el.textContent = t('weatherUpdatedAt') + ': ' + new Date().toLocaleTimeString();
+    el.style.color = 'var(--sub)';
+  }
+
+  function refreshWeatherAll() {
+    Object.keys(weatherLayers).forEach(function(key){
+      if (weatherLayers[key]) {
+        var opacityInput = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
+        var opacity = opacityInput ? parseInt(opacityInput.value, 10) / 100 : 0.6;
+        map.removeLayer(weatherLayers[key]);
+        weatherLayers[key] = weatherSources[key](opacity);
+        weatherLayers[key].addTo(map);
       }
-      weatherLayers.clouds.addTo(map);
-      weatherLayers.clouds.setParams({ time: new Date().toISOString().slice(0, 10) });
-      updatedEl.innerHTML = t('weatherUpdatedAt') + ': ' + new Date().toISOString().slice(0,10) + ' · <a href="#" id="refreshWeather" style="color:var(--accent);text-decoration:none;">Refresh</a>';
-      updatedEl.style.color = 'var(--sub)';
-      setTimeout(function(){
-        var r = document.getElementById('refreshWeather');
-        if (r) r.addEventListener('click', function(e){ e.preventDefault(); refreshWeather(); });
-      }, 0);
-    } else if (key === 'precipitation') {
-      if (!weatherLayers.precipitation) {
-        weatherLayers.precipitation = L.tileLayer(
-          'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
-          {
-            tileSize: 256, maxZoom: 18, opacity: 0.7,
-            pane: 'weatherPane', attribution: 'OpenWeatherMap',
-            errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
-          }
-        );
-      }
-      weatherLayers.precipitation.addTo(map);
-      updatedEl.textContent = t('weatherUpdatedAt') + ': ' + new Date().toLocaleTimeString();
-      updatedEl.style.color = 'var(--sub)';
+    });
+    updateWeatherTimestamp();
+  }
+
+  function scheduleWeatherRefresh() {
+    if (weatherUpdatedTimer) clearInterval(weatherUpdatedTimer);
+    if (weatherRefreshInterval > 0) {
+      weatherUpdatedTimer = setInterval(function(){
+        refreshWeatherAll();
+      }, weatherRefreshInterval);
     }
   }
 
-  function refreshWeather() {
-    if (currentWeatherKey === 'clouds' && weatherLayers.clouds) {
-      weatherLayers.clouds.setParams({ time: new Date().toISOString().slice(0, 10) });
-      var updatedEl = document.getElementById('weatherUpdatedLine');
-      updatedEl.innerHTML = t('weatherUpdatedAt') + ': ' + new Date().toISOString().slice(0,10) + ' · <a href="#" id="refreshWeather" style="color:var(--accent);text-decoration:none;">Refresh</a>';
-      setTimeout(function(){
-        var r = document.getElementById('refreshWeather');
-        if (r) r.addEventListener('click', function(e){ e.preventDefault(); refreshWeather(); });
-      }, 0);
-    }
-  }
+  // Wire up checkboxes
+  ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
+    var cb = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1));
+    if (!cb) return;
+    cb.addEventListener('change', function(){
+      var realKey = key === 'precip' ? 'precipitation' : key;
+      toggleWeatherLayer(realKey, cb.checked);
+      // Show/hide opacity slider
+      var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
+      if (slider) slider.style.display = cb.checked ? 'inline-block' : 'none';
+    });
+  });
 
-  // Auto-refresh weather every 10 minutes if active
-  setInterval(function(){ if (currentWeatherKey !== 'none') refreshWeather(); }, 600000);
+  // Wire up opacity sliders
+  ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
+    var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
+    if (!slider) return;
+    slider.addEventListener('input', function(){
+      var realKey = key === 'precip' ? 'precipitation' : key;
+      if (weatherLayers[realKey]) {
+        weatherLayers[realKey].setOpacity(parseInt(slider.value, 10) / 100);
+      }
+    });
+  });
+
+  document.getElementById('weatherRefreshSelect').addEventListener('change', function(e){
+    weatherRefreshInterval = parseInt(e.target.value, 10);
+    scheduleWeatherRefresh();
+  });
+  document.getElementById('btnRefreshWeather').addEventListener('click', refreshWeatherAll);
+
+  // Hide all opacity sliders initially
+  ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
+    var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
+    if (slider) slider.style.display = 'none';
+  });
 
   /* =========================================================
-     LAYERS (fixed order, weather is now a layer too)
+     LAYERS (fixed order)
      ========================================================= */
   var mainLayers = {};
   var extraLayers = {};
@@ -1934,48 +2073,6 @@
       container.appendChild(row);
     });
 
-    // Weather layer row (as a layer, not a panel)
-    var weatherRow = document.createElement('div');
-    weatherRow.className = 'overlay-row';
-    var weatherCb = document.createElement('input');
-    weatherCb.type = 'checkbox';
-    weatherCb.checked = currentWeatherKey !== 'none';
-    weatherCb.addEventListener('change', function(){
-      setWeatherLayer(weatherCb.checked ? 'clouds' : 'none');
-    });
-    var weatherLbl = document.createElement('label');
-    weatherLbl.textContent = t('weatherHeading');
-    weatherLbl.addEventListener('click', function(){
-      weatherCb.checked = !weatherCb.checked;
-      setWeatherLayer(weatherCb.checked ? 'clouds' : 'none');
-    });
-    weatherRow.appendChild(weatherCb);
-    weatherRow.appendChild(weatherLbl);
-    container.appendChild(weatherRow);
-
-    // Weather mode select (shown only if weather enabled)
-    var weatherSub = document.createElement('div');
-    weatherSub.className = 'overlay-sub';
-    weatherSub.id = 'weatherModeSub';
-    weatherSub.style.display = currentWeatherKey !== 'none' ? 'block' : 'none';
-    var weatherModeSel = document.createElement('select');
-    weatherModeSel.id = 'weatherMode';
-    [['clouds', t('weatherClouds')], ['precipitation', t('weatherPrecip')]].forEach(function(pair){
-      var o = document.createElement('option');
-      o.value = pair[0]; o.textContent = pair[1];
-      if (currentWeatherKey === pair[0]) o.selected = true;
-      weatherModeSel.appendChild(o);
-    });
-    weatherModeSel.addEventListener('change', function(e){
-      setWeatherLayer(e.target.value);
-    });
-    weatherSub.appendChild(weatherModeSel);
-    container.appendChild(weatherSub);
-    weatherModeSel.addEventListener('change', function(){
-      weatherSub.style.display = 'block';
-    });
-
-    // Cities last
     var cityRow = document.createElement('div');
     cityRow.className = 'overlay-row';
     var cityCb = document.createElement('input');
@@ -1991,10 +2088,6 @@
     cityRow.appendChild(cityCb);
     cityRow.appendChild(cityLbl);
     container.appendChild(cityRow);
-
-    // Show weather sub if active
-    var sub = document.getElementById('weatherModeSub');
-    if (sub) sub.style.display = currentWeatherKey !== 'none' ? 'block' : 'none';
   }
 
   /* =========================================================
@@ -2231,7 +2324,7 @@
   });
 
   /* =========================================================
-     ADVANCES + SUMMARY + CALENDAR + GROUPS
+     ADVANCES + SUMMARY + GROUPS + COMPARISON
      ========================================================= */
   var ADVANCES_URL = LIVE_ROOT + 'advances.json';
   var advances = [];
@@ -2250,7 +2343,6 @@
   var summaryMonthChip = document.getElementById('summaryMonthChip');
   var summaryUpdatedDate = document.getElementById('summaryUpdatedDate');
 
-  // Groups stored in localStorage (to be replaced with editor API later)
   var GROUPS_STORAGE_KEY = 'polradAdvanceGroups_v1';
   var advanceGroups = [];
   try {
@@ -2378,54 +2470,6 @@
     summaryUpdatedDate.textContent = formatDateDMY(newestDate);
   }
 
-  /* --- Calendar --- */
-  function rebuildCalendar() {
-    var el = document.getElementById('advanceCalendar');
-    if (!el) return;
-    if (!advances.length) {
-      el.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--sub);">No advances loaded.</div>';
-      return;
-    }
-    var dates = advances.map(function(a){ return a.date; }).filter(Boolean).sort();
-    var first = dates[0], last = dates[dates.length - 1];
-    var dateMap = {};
-    advances.forEach(function(a, i){
-      if (!dateMap[a.date]) dateMap[a.date] = i;
-    });
-    var startD = new Date(first + 'T00:00:00Z');
-    var endD = new Date(last + 'T00:00:00Z');
-    var html = '';
-    var cursor = new Date(Date.UTC(startD.getUTCFullYear(), startD.getUTCMonth(), 1));
-    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    while (cursor <= endD) {
-      var y = cursor.getUTCFullYear();
-      var m = cursor.getUTCMonth();
-      html += '<div class="cal-month-label">' + monthNames[m] + ' ' + y + '</div>';
-      var dow = ['M','T','W','T','F','S','S'];
-      dow.forEach(function(d){ html += '<div class="cal-header">' + d + '</div>'; });
-      var firstOfMonth = new Date(Date.UTC(y, m, 1));
-      var startDow = (firstOfMonth.getUTCDay() + 6) % 7;
-      for (var i = 0; i < startDow; i++) html += '<div></div>';
-      var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-      for (var d = 1; d <= daysInMonth; d++) {
-        var iso = y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
-        var has = dateMap[iso] !== undefined;
-        var cls = 'cal-day' + (has ? ' has-advance' : '');
-        if (has && advIndex === dateMap[iso]) cls += ' selected';
-        html += '<div class="' + cls + '" data-date="' + iso + '">' + d + '</div>';
-      }
-      cursor = new Date(Date.UTC(y, m + 1, 1));
-    }
-    el.innerHTML = html;
-    el.querySelectorAll('.cal-day.has-advance').forEach(function(node){
-      node.addEventListener('click', function(){
-        var d = node.getAttribute('data-date');
-        var idx = dateMap[d];
-        if (idx !== undefined) { advIndex = idx; applyAdvanceState(); rebuildCalendar(); }
-      });
-    });
-  }
-
   /* --- Groups --- */
   function renderGroupChips() {
     var row = document.getElementById('groupChipRow');
@@ -2492,7 +2536,58 @@
     }
   });
 
+  /* --- Calendar --- */
+  function rebuildCalendar() {
+    var el = document.getElementById('advanceCalendar');
+    if (!el) return;
+    if (!advances.length) {
+      el.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--sub);">No advances loaded.</div>';
+      return;
+    }
+    var dates = advances.map(function(a){ return a.date; }).filter(Boolean).sort();
+    var first = dates[0], last = dates[dates.length - 1];
+    var dateMap = {};
+    advances.forEach(function(a, i){
+      if (!dateMap[a.date]) dateMap[a.date] = i;
+    });
+    var startD = new Date(first + 'T00:00:00Z');
+    var endD = new Date(last + 'T00:00:00Z');
+    var html = '';
+    var cursor = new Date(Date.UTC(startD.getUTCFullYear(), startD.getUTCMonth(), 1));
+    var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    while (cursor <= endD) {
+      var y = cursor.getUTCFullYear();
+      var m = cursor.getUTCMonth();
+      html += '<div class="cal-month-label">' + monthNames[m] + ' ' + y + '</div>';
+      var dow = ['M','T','W','T','F','S','S'];
+      dow.forEach(function(d){ html += '<div class="cal-header">' + d + '</div>'; });
+      var firstOfMonth = new Date(Date.UTC(y, m, 1));
+      var startDow = (firstOfMonth.getUTCDay() + 6) % 7;
+      for (var i = 0; i < startDow; i++) html += '<div></div>';
+      var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      for (var d = 1; d <= daysInMonth; d++) {
+        var iso = y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+        var has = dateMap[iso] !== undefined;
+        var cls = 'cal-day' + (has ? ' has-advance' : '');
+        if (has && advIndex === dateMap[iso]) cls += ' selected';
+        html += '<div class="' + cls + '" data-date="' + iso + '">' + d + '</div>';
+      }
+      cursor = new Date(Date.UTC(y, m + 1, 1));
+    }
+    el.innerHTML = html;
+    el.querySelectorAll('.cal-day.has-advance').forEach(function(node){
+      node.addEventListener('click', function(){
+        var d = node.getAttribute('data-date');
+        var idx = dateMap[d];
+        if (idx !== undefined) { advIndex = idx; applyAdvanceState(); rebuildCalendar(); }
+      });
+    });
+  }
+
   /* --- Comparison tool --- */
+  var compareLayers = [];
+  var compareActive = false;
+
   function renderCompareSelects() {
     var selA = document.getElementById('compareDateA');
     var selB = document.getElementById('compareDateB');
@@ -2518,6 +2613,15 @@
     build(selB, 'Date B…');
   }
 
+  function clearComparison() {
+    compareLayers.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
+    compareLayers = [];
+    compareActive = false;
+    document.getElementById('btnClearCompare').style.display = 'none';
+    document.getElementById('compareResult').textContent = t('comparisonIdle');
+    document.getElementById('compareResult').className = 'comp-result';
+  }
+
   document.getElementById('btnCompare').addEventListener('click', function(){
     var dA = document.getElementById('compareDateA').value;
     var dB = document.getElementById('compareDateB').value;
@@ -2525,44 +2629,96 @@
     if (!dA || !dB) { out.textContent = t('comparisonIdle'); return; }
     if (dA === dB) { out.textContent = 'Pick two different dates.'; return; }
     out.textContent = t('comparisonLoading');
+    out.className = 'comp-result';
+
     var aA = advances.find(function(a){ return a.date === dA; });
     var aB = advances.find(function(a){ return a.date === dB; });
     if (!aA || !aB || !aA.snapshot || !aB.snapshot) {
       out.textContent = t('comparisonNoData');
       return;
     }
+
     Promise.all([
       fetchGeoJSON(LIVE_ROOT + aA.snapshot),
       fetchGeoJSON(LIVE_ROOT + aB.snapshot)
     ]).then(function(results){
       var snapA = results[0], snapB = results[1];
-      function totalArea(snap, key) {
-        var data = snap[key];
-        if (!data) return 0;
-        var total = 0;
-        try {
-          var gj = L.geoJSON(data);
-          gj.eachLayer(function(layer){
-            if (layer.feature && layer.feature.geometry) {
-              total += turf.area(layer.feature);
-            }
-          });
-        } catch(e){}
-        return total;
+
+      // Clear previous comparison layers
+      compareLayers.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
+      compareLayers = [];
+
+      // Extract russia polygons from both snapshots
+      var russiaA = snapA['russia'] || null;
+      var russiaB = snapB['russia'] || null;
+      if (!russiaA || !russiaB) {
+        out.textContent = t('comparisonNoData');
+        return;
       }
-      var ruA = totalArea(snapA, 'russia') / 1e6;
-      var ruB = totalArea(snapB, 'russia') / 1e6;
-      var diff = ruB - ruA;
-      var cls = diff > 0.005 ? 'diff-red' : (diff < -0.005 ? 'diff-blue' : 'diff-neutral');
-      var sign = diff > 0 ? '+' : '';
-      out.innerHTML = 'Russian-controlled area:<br>' +
-        'A (' + dA + '): <b>' + ruA.toFixed(2) + ' km²</b><br>' +
-        'B (' + dB + '): <b>' + ruB.toFixed(2) + ' km²</b><br>' +
-        'Change: <span class="' + cls + '">' + sign + diff.toFixed(2) + ' km²</span>';
+
+      // Build turf features
+      var featA = turf.featureCollection(russiaA.features || []);
+      var featB = turf.featureCollection(russiaB.features || []);
+
+      // Compute gained = B \ A, lost = A \ B
+      var gained = null, lost = null;
+      try {
+        // Union all polygons per snapshot
+        var unionA = turf.union.apply(null, featA.features);
+        var unionB = turf.union.apply(null, featB.features);
+        if (unionA && unionB) {
+          gained = turf.difference(unionB, unionA);
+          lost = turf.difference(unionA, unionB);
+        }
+      } catch(e) {
+        console.warn('Turf difference failed:', e);
+      }
+
+      var gainedArea = gained ? turf.area(gained) / 1e6 : 0;
+      var lostArea = lost ? turf.area(lost) / 1e6 : 0;
+      var net = gainedArea - lostArea;
+
+      // Draw gained (red) and lost (blue) overlays
+      if (gained) {
+        var gLayer = L.geoJSON(gained, {
+          pane: 'comparePane',
+          style: { color: '#e0526a', weight: 1, fillColor: '#e0526a', fillOpacity: 0.55 }
+        }).addTo(map);
+        compareLayers.push(gLayer);
+      }
+      if (lost) {
+        var lLayer = L.geoJSON(lost, {
+          pane: 'comparePane',
+          style: { color: '#5a82f0', weight: 1, fillColor: '#5a82f0', fillOpacity: 0.55 }
+        }).addTo(map);
+        compareLayers.push(lLayer);
+      }
+
+      // Fit to the union of both
+      try {
+        var bounds = L.geoJSON({ type: 'FeatureCollection', features: [
+          ...(russiaA.features || []),
+          ...(russiaB.features || [])
+        ]}).getBounds();
+        if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40] });
+      } catch(e) {}
+
+      compareActive = true;
+      document.getElementById('btnClearCompare').style.display = 'block';
+
+      var cls = net > 0.005 ? 'diff-red' : (net < -0.005 ? 'diff-blue' : 'diff-neutral');
+      var sign = net > 0 ? '+' : '';
+      out.innerHTML =
+        '<b>' + t('comparisonResult').replace('{a}', dA).replace('{b}', dB) + '</b><br>' +
+        t('comparisonGained') + ': <span class="diff-red">+' + gainedArea.toFixed(2) + ' km²</span><br>' +
+        t('comparisonLost') + ': <span class="diff-blue">-' + lostArea.toFixed(2) + ' km²</span><br>' +
+        t('comparisonNet') + ': <span class="' + cls + '">' + sign + net.toFixed(2) + ' km²</span>';
     }).catch(function(err){
       out.textContent = 'Load error: ' + err.message;
     });
   });
+
+  document.getElementById('btnClearCompare').addEventListener('click', clearComparison);
 
   /* --- Apply advance --- */
   function swapSwappableLayers(snapshot) {
@@ -2606,7 +2762,6 @@
     var item = advances[advIndex];
     if (!item) { renderAdvance(); return; }
     renderAdvance();
-    rebuildCalendar();
     if (!advanceLocked) flyToFocus(item.focus);
     if (item.snapshot) {
       var snapUrl = LIVE_ROOT + item.snapshot;
@@ -3292,6 +3447,7 @@
      BOOT
      ========================================================= */
   applyLanguage();
+  scheduleWeatherRefresh();
   setTimeout(function(){ map.invalidateSize(); }, 200);
 
 </script>
