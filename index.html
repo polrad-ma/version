@@ -1,40 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -429,10 +392,9 @@
 
     #advancePanel.advance-in-bar #advanceMetaLine{ display:none; }
 
-    :root:not([data-device="mobile"]) body.sidebar-collapsed #advancePanel.advance-in-bar{ display:flex; }
-    :root:not([data-device="mobile"]) body:not(.sidebar-collapsed) #advancePanel.advance-in-bar{ display:none; }
-    :root[data-device="mobile"] body:not(.sidebar-expanded) #advancePanel.advance-in-bar{ display:flex; }
-    :root[data-device="mobile"] body.sidebar-expanded #advancePanel.advance-in-bar{ display:none; }
+    #advancePanel.advance-in-bar{display:flex;left:calc(50% - 150px);}
+    body.sidebar-collapsed #advancePanel.advance-in-bar{left:50%;}
+    :root[data-device="mobile"] #advancePanel.advance-in-bar{left:50%;}
 
     .advance-bar-label{
       font-size:11px;
@@ -489,36 +451,6 @@
       padding: 2px 0;
     }
 
-    /* Groups */
-    #advanceGroupsSection{
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    #advanceGroupsSection h3 {
-      font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub);
-      margin:0 0 8px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .group-chip-row {
-      display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px;
-    }
-    .group-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: var(--panel2); border: 1px solid var(--border);
-      border-radius: 100px; padding: 3px 8px; font-size: 11px; cursor: pointer;
-      transition: background .12s, border-color .12s;
-    }
-    .group-chip:hover { border-color: var(--accent-hover); }
-    .group-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .group-chip .count {
-      font-size: 9px; opacity: .7; background: var(--panel3); border-radius: 100px; padding: 0 4px;
-    }
-    .group-chip.active .count { background: #ffffff33; }
-    .group-add-btn {
-      font-size: 10px; padding: 3px 8px; border-radius: 100px;
-      background: transparent; border: 1px dashed var(--border); color: var(--sub);
-      cursor: pointer;
-    }
-    .group-add-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Weather (EXTRA tab) */
     #weatherPanel {
@@ -885,6 +817,8 @@
       </div>
     </div>
 
+
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="main" data-i18n="tabMain">Main</button>
       <button class="tab-btn" data-tab="extra" data-i18n="tabExtra">Extra</button>
@@ -962,22 +896,6 @@
     <!-- ============ EXTRA TAB ============ -->
     <div id="tab-extra" class="tab-content">
 
-      <div id="advanceGroupsSection">
-        <h3>
-          <span data-i18n="groupsHeading">Advance groups</span>
-          <button class="group-add-btn" id="btnNewGroup" data-i18n="groupsNew">+ New</button>
-        </h3>
-        <div class="group-chip-row" id="groupChipRow">
-          <span style="font-size:11px;color:var(--sub);" data-i18n="groupsNoGroups">No groups yet</span>
-        </div>
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <select id="groupAssignSelect" style="flex:1;font-size:11px;padding:4px;background:var(--panel3);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:inherit;">
-            <option value="" data-i18n="groupsSelectCurrent">Select group…</option>
-          </select>
-          <button class="group-add-btn" id="btnAssignGroup" data-i18n="groupsAssign">Assign</button>
-        </div>
-      </div>
-
       <div id="weatherPanel">
         <h3 data-i18n="weatherHeading">Weather</h3>
         <div class="weather-row">
@@ -1040,6 +958,24 @@
 
 </div>
 
+    <div id="advancePanel" class="advance-in-bar">
+      <div class="advance-bar-label" data-i18n="advanceBarLabel">Latest map snapshot</div>
+      <div id="advanceTextBox">
+        <span class="advance-placeholder" data-i18n="advancePlaceholder">No snapshot selected</span>
+        <span id="advanceAreaChip" class="neutral"></span>
+      </div>
+      <div id="advanceDateText"></div>
+      <div id="advanceNavRow">
+        <button type="button" class="advance-nav-btn" id="btnAdvPrev" title="Previous snapshot" aria-label="Previous snapshot">‹</button>
+        <button type="button" class="advance-nav-btn" id="btnAdvNext" title="Next snapshot" aria-label="Next snapshot">›</button>
+        <button type="button" id="advanceLockBtn" title="Lock map position" aria-label="Lock map position">
+          <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.7-1.5"/></svg>
+          <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </button>
+      </div>
+      <div id="advanceMetaLine">—</div>
+    </div>
+
 <div id="searchBox">
   <div style="position:relative;">
     <span id="searchIcon">
@@ -1083,6 +1019,7 @@
   <button class="tool-btn" id="btn-dashed-arrow" onclick="setActiveTool('dashed-arrow')" data-i18n="toolDashedArrow">Dashed arrow</button>
 
   <div class="tool-group-header" data-i18n="toolGroupShapes">Shapes &amp; utilities</div>
+  <button class="tool-btn" id="btn-polygon" onclick="setActiveTool('polygon')" data-i18n="toolPolygon">Polygon</button>
   <button class="tool-btn" id="btn-rectangle" onclick="setActiveTool('rectangle')" data-i18n="toolRectangle">Rectangle</button>
   <button class="tool-btn" id="btn-flag-ua" onclick="setActiveTool('flag-ua')" data-i18n="toolFlagUA">🇺🇦 Ukraine flag</button>
   <button class="tool-btn" id="btn-flag-ru" onclick="setActiveTool('flag-ru')" data-i18n="toolFlagRU">🇷🇺 Russia flag</button>
@@ -1164,7 +1101,7 @@
       toolFreehand: "Freehand",
       toolFreehandArrow: "Freehand arrow",
       toolLine: "Line",
-      toolArrow: "Arrow",
+      toolArrow: "Arrow", toolPointedArrow: "Pointed arrow", toolPolygon: "Polygon",
       toolPointedArrow: "Pointed arrow",
       toolDashedFreehand: "Dashed freehand",
       toolDashedFreehandArrow: "Dashed freehand arrow",
@@ -1193,11 +1130,6 @@
       advanceNextTitle: "Next advance",
       advanceLockTitle: "Lock map position while navigating advances",
       advanceUnlockTitle: "Unlock — clicking again will let the map move freely",
-      groupsHeading: "Advance groups",
-      groupsNew: "+ New",
-      groupsAssign: "Assign",
-      groupsSelectCurrent: "Select group…",
-      groupsNoGroups: "No groups yet",
       comparisonHeading: "Compare dates",
       comparisonRun: "Compare",
       comparisonIdle: "Pick two dates with updates since 20 Sep 2026.",
@@ -1226,6 +1158,8 @@
         line: "Click points to draw a line, then click 'Finish shape'.",
         'dashed-line': "Click points to draw a dashed line, then click 'Finish shape'.",
         arrow: "Click start point, then click end point to place an arrow.",
+        'pointed-arrow': "Click the start point, then the end point to place a narrow pointed arrow.",
+        polygon: "Click to add polygon corners, then choose Finish shape.",
         'dashed-arrow': "Click start point, then click end point to place a dashed arrow.",
         rectangle: "Click one corner, then click opposite corner.",
         'flag-ua': "Click anywhere on the map to drop a Ukraine flag marker.",
@@ -1286,7 +1220,7 @@
       toolFreehand: "Свободная линия",
       toolFreehandArrow: "Свободная стрелка",
       toolLine: "Линия",
-      toolArrow: "Стрелка",
+      toolArrow: "Стрелка", toolPointedArrow: "Острая стрелка", toolPolygon: "Полигон",
       toolPointedArrow: "Стрелка с остриём",
       toolDashedFreehand: "Пунктирная свободная",
       toolDashedFreehandArrow: "Пунктирная свободная стрелка",
@@ -1315,11 +1249,6 @@
       advanceNextTitle: "Следующее продвижение",
       advanceLockTitle: "Заблокировать положение карты при навигации по продвижениям",
       advanceUnlockTitle: "Разблокировать — повторное нажатие позволит свободно двигать карту",
-      groupsHeading: "Группы продвижений",
-      groupsNew: "+ Новая",
-      groupsAssign: "Добавить",
-      groupsSelectCurrent: "Выберите группу…",
-      groupsNoGroups: "Групп пока нет",
       comparisonHeading: "Сравнить даты",
       comparisonRun: "Сравнить",
       comparisonIdle: "Выберите две даты с обновлениями после 20 сен 2026.",
@@ -1348,6 +1277,8 @@
         line: "Нажимайте точки, чтобы нарисовать линию, затем нажмите «Завершить фигуру».",
         'dashed-line': "Нажимайте точки, чтобы нарисовать пунктирную линию, затем нажмите «Завершить фигуру».",
         arrow: "Нажмите начальную точку, затем конечную, чтобы поставить стрелку.",
+        'pointed-arrow': "Нажмите начальную, затем конечную точку, чтобы поставить узкую острую стрелку.",
+        polygon: "Нажимайте на карте, чтобы добавить вершины полигона, затем нажмите «Завершить фигуру».",
         'dashed-arrow': "Нажмите начальную точку, затем конечную, чтобы поставить пунктирную стрелку.",
         rectangle: "Нажмите один угол, затем противоположный.",
         'flag-ua': "Нажмите на карте, чтобы поставить флаг Украины.",
@@ -1399,7 +1330,6 @@
     if (advIndex >= 0) renderAdvance();
     renderSummary();
     rebuildCalendar();
-    renderGroupChips();
     renderCompareSelects();
   }
   function setLanguage(lang) {
@@ -1602,15 +1532,10 @@
       document.body.classList.toggle('sidebar-collapsed', collapsed);
       document.body.classList.remove('sidebar-expanded');
     }
-    var panel = document.getElementById('advancePanel');
-    if (collapsed) {
-      panel.classList.remove('advance-in-sidebar');
-      panel.classList.add('advance-in-bar');
-    } else {
-      panel.classList.remove('advance-in-bar');
-      panel.classList.add('advance-in-sidebar');
-    }
-    setTimeout(function(){ map.invalidateSize(); }, 260);
+    requestAnimationFrame(function(){
+      map.invalidateSize({ animate: false });
+      setTimeout(function(){ map.invalidateSize({ animate: false }); }, 260);
+    });
   }
 
   /* =========================================================
@@ -1784,7 +1709,10 @@
     pressure: null
   };
   var weatherUpdatedTimer = null;
-  var weatherRefreshInterval = 600000; // 10 min
+  var weatherRefreshInterval = 600000;
+  var weatherFetchTimer = null;
+  var weatherAbortController = null;
+  var weatherLastUpdated = null;
 
   var weatherSources = {
     clouds: function(opacity) {
@@ -1793,112 +1721,191 @@
         { tileSize: 256, maxZoom: 9, opacity: opacity, pane: 'weatherPane', attribution: 'NASA GIBS',
           time: new Date().toISOString().slice(0, 10) }
       );
-    },
-    precipitation: function(opacity) {
-      return L.tileLayer(
-        'https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
-        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
-          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
-      );
-    },
-    wind: function(opacity) {
-      return L.tileLayer(
-        'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
-        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
-          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
-      );
-    },
-    temperature: function(opacity) {
-      return L.tileLayer(
-        'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
-        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
-          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
-      );
-    },
-    pressure: function(opacity) {
-      return L.tileLayer(
-        'https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=YOUR_OPENWEATHER_API_KEY',
-        { tileSize: 256, maxZoom: 18, opacity: opacity, pane: 'weatherPane', attribution: 'OpenWeatherMap',
-          errorTileUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=' }
-      );
     }
   };
 
-  function toggleWeatherLayer(key, enabled) {
-    var opacityInput = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
-    var opacity = opacityInput ? parseInt(opacityInput.value, 10) / 100 : 0.6;
-    if (enabled) {
-      if (weatherLayers[key]) {
-        map.removeLayer(weatherLayers[key]);
-      }
-      weatherLayers[key] = weatherSources[key](opacity);
-      weatherLayers[key].addTo(map);
-    } else {
-      if (weatherLayers[key]) {
-        map.removeLayer(weatherLayers[key]);
-        weatherLayers[key] = null;
-      }
-    }
-    updateWeatherTimestamp();
+  function weatherOpacity(key) {
+    var id = key === 'precipitation' ? 'wPrecipOpacity' :
+             key === 'temperature' ? 'wTempOpacity' :
+             'w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity';
+    var el = document.getElementById(id);
+    return el ? Math.max(0, Math.min(1, Number(el.value) / 100)) : 0.6;
   }
 
-  function updateWeatherTimestamp() {
+  function weatherColor(key, value) {
+    var stops = key === 'precipitation'
+      ? [[0, [33, 102, 172]], [2, [67, 147, 195]], [8, [65, 171, 93]], [20, [255, 230, 70]], [50, [215, 48, 39]]]
+      : key === 'wind'
+      ? [[0, [49, 130, 189]], [15, [107, 174, 214]], [30, [255, 230, 80]], [50, [244, 109, 67]], [80, [165, 0, 38]]]
+      : key === 'temperature'
+      ? [[-25, [49, 54, 149]], [-5, [69, 117, 180]], [10, [171, 217, 233]], [20, [255, 255, 191]], [30, [244, 109, 67]], [42, [165, 0, 38]]]
+      : [[940, [49, 54, 149]], [970, [69, 117, 180]], [990, [171, 217, 233]], [1010, [255, 255, 191]], [1030, [244, 109, 67]], [1050, [165, 0, 38]]];
+    var v = Number(value);
+    if (!Number.isFinite(v)) return null;
+    if (key === 'precipitation' && v <= 0.05) return null;
+    if (v <= stops[0][0]) return 'rgb(' + stops[0][1].join(',') + ')';
+    if (v >= stops[stops.length - 1][0]) return 'rgb(' + stops[stops.length - 1][1].join(',') + ')';
+    for (var i = 1; i < stops.length; i++) {
+      if (v <= stops[i][0]) {
+        var f = (v - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
+        var rgb = stops[i][1].map(function(c, j){ return Math.round(stops[i - 1][1][j] + (c - stops[i - 1][1][j]) * f); });
+        return 'rgb(' + rgb.join(',') + ')';
+      }
+    }
+    return null;
+  }
+
+  function activeWeatherGridKeys() {
+    return ['precipitation', 'wind', 'temperature', 'pressure'].filter(function(k){ return !!weatherLayers[k]; });
+  }
+
+  function updateWeatherTimestamp(message) {
     var el = document.getElementById('weatherUpdatedLine');
     if (!el) return;
-    var anyActive = Object.keys(weatherLayers).some(function(k){ return weatherLayers[k]; });
-    if (!anyActive) {
+    var active = Object.keys(weatherLayers).some(function(k){ return !!weatherLayers[k]; });
+    if (!active) {
       el.textContent = t('weatherUpdatedIdle');
       el.style.color = 'var(--sub)';
       return;
     }
-    el.textContent = t('weatherUpdatedAt') + ': ' + new Date().toLocaleTimeString();
+    el.textContent = message || (weatherLastUpdated
+      ? (t('weatherUpdatedAt') + ': ' + weatherLastUpdated.toLocaleTimeString())
+      : 'Loading weather…');
     el.style.color = 'var(--sub)';
   }
 
-  function refreshWeatherAll() {
-    Object.keys(weatherLayers).forEach(function(key){
-      if (weatherLayers[key]) {
-        var opacityInput = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
-        var opacity = opacityInput ? parseInt(opacityInput.value, 10) / 100 : 0.6;
-        map.removeLayer(weatherLayers[key]);
-        weatherLayers[key] = weatherSources[key](opacity);
-        weatherLayers[key].addTo(map);
+  function buildWeatherGrid() {
+    var b = map.getBounds();
+    var south = Math.max(-80, b.getSouth()), north = Math.min(80, b.getNorth());
+    var west = b.getWest(), east = b.getEast();
+    if (east < west) east += 360;
+    var latSpan = Math.max(0.5, north - south);
+    var lonSpan = Math.max(0.5, east - west);
+    var step = Math.max(0.5, latSpan / 8, lonSpan / 8);
+    while (Math.ceil(latSpan / step) * Math.ceil(lonSpan / step) > 90) step *= 1.25;
+    var points = [];
+    for (var lat = south + step / 2; lat < north; lat += step) {
+      for (var lon = west + step / 2; lon < east; lon += step) {
+        var normalizedLon = ((lon + 180) % 360 + 360) % 360 - 180;
+        points.push({ lat: lat, lon: normalizedLon, step: step });
       }
-    });
+    }
+    if (!points.length) points.push({lat:map.getCenter().lat,lon:map.getCenter().lng,step:step});
+    return points;
+  }
+
+  async function fetchWeatherGrid() {
+    var keys = activeWeatherGridKeys();
+    if (!keys.length) return;
+    if (weatherAbortController) weatherAbortController.abort();
+    weatherAbortController = new AbortController();
+    var points = buildWeatherGrid();
+    var latitudes = points.map(function(p){ return p.lat.toFixed(3); }).join(',');
+    var longitudes = points.map(function(p){ return p.lon.toFixed(3); }).join(',');
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(latitudes) +
+      '&longitude=' + encodeURIComponent(longitudes) +
+      '&current=precipitation,wind_speed_10m,temperature_2m,pressure_msl&timezone=UTC';
+    updateWeatherTimestamp('Loading weather…');
+    try {
+      var response = await fetch(url, { signal: weatherAbortController.signal });
+      if (!response.ok) throw new Error('Weather service returned HTTP ' + response.status);
+      var payload = await response.json();
+      var samples = Array.isArray(payload) ? payload : [payload];
+      keys.forEach(function(key){
+        var group = weatherLayers[key];
+        if (!group) return;
+        group.clearLayers();
+        samples.forEach(function(sample, index){
+          var point = points[index];
+          var current = sample && sample.current;
+          if (!point || !current) return;
+          var field = key === 'precipitation' ? 'precipitation' :
+                      key === 'wind' ? 'wind_speed_10m' :
+                      key === 'temperature' ? 'temperature_2m' : 'pressure_msl';
+          var color = weatherColor(key, current[field]);
+          if (!color) return;
+          var half = point.step / 2;
+          var bounds = [[point.lat - half, point.lon - half], [point.lat + half, point.lon + half]];
+          L.rectangle(bounds, {
+            pane: 'weatherPane', stroke: false, fillColor: color,
+            fillOpacity: weatherOpacity(key), interactive: false
+          }).addTo(group);
+        });
+      });
+      weatherLastUpdated = new Date();
+      updateWeatherTimestamp();
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        console.warn('Weather overlay could not be refreshed:', err);
+        updateWeatherTimestamp('Weather data unavailable — try Refresh now');
+      }
+    }
+  }
+
+  function scheduleWeatherGridFetch() {
+    clearTimeout(weatherFetchTimer);
+    weatherFetchTimer = setTimeout(fetchWeatherGrid, 450);
+  }
+
+  function toggleWeatherLayer(key, enabled) {
+    if (key === 'precip') key = 'precipitation';
+    if (key === 'temp') key = 'temperature';
+    if (enabled) {
+      if (weatherLayers[key] && map.hasLayer(weatherLayers[key])) map.removeLayer(weatherLayers[key]);
+      if (key === 'clouds') {
+        weatherLayers.clouds = weatherSources.clouds(weatherOpacity('clouds'));
+        weatherLayers.clouds.addTo(map);
+      } else {
+        weatherLayers[key] = L.layerGroup().addTo(map);
+        if (map.attributionControl) map.attributionControl.addAttribution('Weather data &copy; <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>');
+        scheduleWeatherGridFetch();
+      }
+    } else {
+      if (weatherLayers[key] && map.hasLayer(weatherLayers[key])) map.removeLayer(weatherLayers[key]);
+      weatherLayers[key] = null;
+      if (!activeWeatherGridKeys().length) {
+        if (weatherAbortController) weatherAbortController.abort();
+        if (map.attributionControl) map.attributionControl.removeAttribution('Weather data &copy; <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>');
+      }
+    }
     updateWeatherTimestamp();
+  }
+
+  function refreshWeatherAll() {
+    if (weatherLayers.clouds) {
+      map.removeLayer(weatherLayers.clouds);
+      weatherLayers.clouds = weatherSources.clouds(weatherOpacity('clouds')).addTo(map);
+    }
+    scheduleWeatherGridFetch();
+    updateWeatherTimestamp('Refreshing weather…');
   }
 
   function scheduleWeatherRefresh() {
     if (weatherUpdatedTimer) clearInterval(weatherUpdatedTimer);
-    if (weatherRefreshInterval > 0) {
-      weatherUpdatedTimer = setInterval(function(){
-        refreshWeatherAll();
-      }, weatherRefreshInterval);
-    }
+    if (weatherRefreshInterval > 0) weatherUpdatedTimer = setInterval(refreshWeatherAll, weatherRefreshInterval);
   }
 
-  // Wire up checkboxes
   ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
     var cb = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1));
     if (!cb) return;
     cb.addEventListener('change', function(){
-      var realKey = key === 'precip' ? 'precipitation' : key;
+      var realKey = key === 'precip' ? 'precipitation' : key === 'temp' ? 'temperature' : key;
       toggleWeatherLayer(realKey, cb.checked);
-      // Show/hide opacity slider
       var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
       if (slider) slider.style.display = cb.checked ? 'inline-block' : 'none';
     });
   });
 
-  // Wire up opacity sliders
   ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
     var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
     if (!slider) return;
     slider.addEventListener('input', function(){
-      var realKey = key === 'precip' ? 'precipitation' : key;
-      if (weatherLayers[realKey]) {
-        weatherLayers[realKey].setOpacity(parseInt(slider.value, 10) / 100);
-      }
+      var realKey = key === 'precip' ? 'precipitation' : key === 'temp' ? 'temperature' : key;
+      var layer = weatherLayers[realKey];
+      if (!layer) return;
+      var opacity = parseInt(slider.value, 10) / 100;
+      if (realKey === 'clouds' && layer.setOpacity) layer.setOpacity(opacity);
+      else if (layer.eachLayer) layer.eachLayer(function(shape){ shape.setStyle({ fillOpacity: opacity }); });
     });
   });
 
@@ -1908,11 +1915,12 @@
   });
   document.getElementById('btnRefreshWeather').addEventListener('click', refreshWeatherAll);
 
-  // Hide all opacity sliders initially
   ['clouds', 'precip', 'wind', 'temp', 'pressure'].forEach(function(key){
     var slider = document.getElementById('w' + key.charAt(0).toUpperCase() + key.slice(1) + 'Opacity');
     if (slider) slider.style.display = 'none';
   });
+
+  map.on('moveend zoomend', scheduleWeatherGridFetch);
 
   /* =========================================================
      LAYERS (fixed order)
@@ -2093,8 +2101,11 @@
       var layer = mainLayers[name], info = layer && layer._layerInfo;
       if (!layer || !layer.setStyle || !info) return;
       layer.setStyle({
-        color: showPolygonBorders ? (info.outlineColor || info.color) : (info.color || info.outlineColor),
-        weight: showPolygonBorders ? (info.weight !== undefined ? info.weight : 2) : 0
+        color: info.outlineColor || info.color,
+        weight: showPolygonBorders ? (info.weight !== undefined ? info.weight : 2) : 0,
+        opacity: showPolygonBorders ? (info.opacity !== undefined ? info.opacity : 1) : 0,
+        fillColor: info.color,
+        fillOpacity: info.fillOpacity !== undefined ? info.fillOpacity : 0.4
       });
     });
   }
@@ -2454,18 +2465,6 @@
   var summaryMonthChip = document.getElementById('summaryMonthChip');
   var summaryUpdatedDate = document.getElementById('summaryUpdatedDate');
 
-  var GROUPS_STORAGE_KEY = 'polradAdvanceGroups_v1';
-  var advanceGroups = [];
-  try {
-    var raw = localStorage.getItem(GROUPS_STORAGE_KEY);
-    if (raw) advanceGroups = JSON.parse(raw);
-  } catch (e) { advanceGroups = []; }
-  var activeGroupId = null;
-
-  function saveGroups() {
-    try { localStorage.setItem(GROUPS_STORAGE_KEY, JSON.stringify(advanceGroups)); } catch(e){}
-  }
-
   function advanceAreaDisplay(item) { return item ? (item.areaDisplay || '') : ''; }
   function advanceAreaColor(item) {
     if (!item) return 'neutral';
@@ -2483,17 +2482,22 @@
 
   function setAdvanceLocked(locked) {
     advanceLocked = !!locked;
-    advanceLockBtn.classList.toggle('locked', advanceLocked);
-    advanceLockBtn.querySelector('.icon-unlocked').style.display = advanceLocked ? 'none' : 'inline';
-    advanceLockBtn.querySelector('.icon-locked').style.display = advanceLocked ? 'inline' : 'none';
-    advanceLockBtn.title = advanceLocked ? t('advanceUnlockTitle') : t('advanceLockTitle');
-    advanceMetaLineEl.textContent = advanceLocked ? t('locked') : t('unlocked');
+    if (advanceLockBtn) {
+      advanceLockBtn.classList.toggle('locked', advanceLocked);
+      var unlockedIcon = advanceLockBtn.querySelector('.icon-unlocked');
+      var lockedIcon = advanceLockBtn.querySelector('.icon-locked');
+      if (unlockedIcon) unlockedIcon.style.display = advanceLocked ? 'none' : 'inline';
+      if (lockedIcon) lockedIcon.style.display = advanceLocked ? 'inline' : 'none';
+      advanceLockBtn.title = advanceLocked ? t('advanceUnlockTitle') : t('advanceLockTitle');
+    }
+    if (advanceMetaLineEl) advanceMetaLineEl.textContent = advanceLocked ? t('locked') : t('unlocked');
     try { localStorage.setItem('polradAdvanceLocked_v1', advanceLocked ? '1' : '0'); } catch (e) {}
   }
-  advanceLockBtn.addEventListener('click', function(){ setAdvanceLocked(!advanceLocked); });
+  if (advanceLockBtn) advanceLockBtn.addEventListener('click', function(){ setAdvanceLocked(!advanceLocked); });
   try { setAdvanceLocked(localStorage.getItem('polradAdvanceLocked_v1') === '1'); } catch (e) { setAdvanceLocked(false); }
 
   function renderAdvance() {
+    if (!advanceTextBoxEl || !advanceDateTextEl || !advanceMetaLineEl || !btnAdvPrev || !btnAdvNext) return;
     if (!advances.length) {
       advanceTextBoxEl.innerHTML =
         '<span class="advance-placeholder">' + t('advancePlaceholder') + '</span>' +
@@ -2580,72 +2584,6 @@
     summaryMonthChip.textContent = chipTextForNet(monthResult);
     summaryUpdatedDate.textContent = formatDateDMY(newestDate);
   }
-
-  /* --- Groups --- */
-  function renderGroupChips() {
-    var row = document.getElementById('groupChipRow');
-    if (!row) return;
-    if (!advanceGroups.length) {
-      row.innerHTML = '<span style="font-size:11px;color:var(--sub);">' + t('groupsNoGroups') + '</span>';
-    } else {
-      row.innerHTML = '';
-      advanceGroups.forEach(function(g){
-        var chip = document.createElement('span');
-        chip.className = 'group-chip' + (activeGroupId === g.id ? ' active' : '');
-        chip.innerHTML = escapeHtml(g.name) + ' <span class="count">' + (g.advanceDates ? g.advanceDates.length : 0) + '</span>';
-        chip.addEventListener('click', function(){
-          activeGroupId = (activeGroupId === g.id) ? null : g.id;
-          renderGroupChips();
-          if (activeGroupId) {
-            var group = advanceGroups.find(function(x){ return x.id === activeGroupId; });
-            if (group && group.advanceDates.length) {
-              var d = group.advanceDates[0];
-              var idx = advances.findIndex(function(a){ return a.date === d; });
-              if (idx >= 0) { advIndex = idx; applyAdvanceState(); }
-            }
-          }
-        });
-        row.appendChild(chip);
-      });
-    }
-    var sel = document.getElementById('groupAssignSelect');
-    if (sel) {
-      var current = sel.value;
-      sel.innerHTML = '<option value="">' + t('groupsSelectCurrent') + '</option>';
-      advanceGroups.forEach(function(g){
-        var o = document.createElement('option');
-        o.value = g.id; o.textContent = g.name;
-        sel.appendChild(o);
-      });
-      if (current) sel.value = current;
-    }
-  }
-
-  document.getElementById('btnNewGroup').addEventListener('click', function(){
-    var name = prompt('Group name:');
-    if (!name) return;
-    var id = 'g' + Date.now();
-    advanceGroups.push({ id: id, name: name.trim(), advanceDates: [] });
-    saveGroups();
-    activeGroupId = id;
-    renderGroupChips();
-  });
-
-  document.getElementById('btnAssignGroup').addEventListener('click', function(){
-    var sel = document.getElementById('groupAssignSelect');
-    var gid = sel.value;
-    if (!gid) { alert('Select a group first.'); return; }
-    if (advIndex < 0 || !advances[advIndex]) { alert('No advance selected.'); return; }
-    var group = advanceGroups.find(function(g){ return g.id === gid; });
-    if (!group) return;
-    var d = advances[advIndex].date;
-    if (!group.advanceDates.includes(d)) {
-      group.advanceDates.push(d);
-      group.advanceDates.sort();
-      saveGroups();
-      renderGroupChips();
-    }
-  });
 
   /* --- Calendar --- */
   function rebuildCalendar() {
@@ -2960,10 +2898,10 @@
     }
   }
 
-  btnAdvPrev.addEventListener('click', function(){
+  if (btnAdvPrev) btnAdvPrev.addEventListener('click', function(){
     if (advIndex > 0) { advIndex--; applyAdvanceState(); }
   });
-  btnAdvNext.addEventListener('click', function(){
+  if (btnAdvNext) btnAdvNext.addEventListener('click', function(){
     if (advIndex < advances.length - 1) { advIndex++; applyAdvanceState(); }
   });
 
@@ -2981,7 +2919,7 @@
         return ak.localeCompare(bk);
       });
       advIndex = advances.length - 1;
-      renderAdvance(); renderSummary(); rebuildCalendar(); renderCompareSelects(); renderGroupChips();
+      renderAdvance(); renderSummary(); rebuildCalendar(); renderCompareSelects();
       var latest = advances[advIndex];
       if (latest && latest.focus) flyToFocus(latest.focus);
     }).catch(function(err){
@@ -3332,6 +3270,15 @@
       var options = { color: currentColor, weight: currentThickness };
       if (activeTool === 'dashed-arrow') options.dashArray = '6, 6';
       previewLayer = L.polyline([drawingPoints[0], e.latlng], options).addTo(map);
+      return;
+    }
+    if (activeTool === 'polygon' && drawingPoints.length >= 1) {
+      if (previewLayer) map.removeLayer(previewLayer);
+      var polygonPreviewPoints = drawingPoints.concat([e.latlng]);
+      previewLayer = L.polygon(polygonPreviewPoints, {
+        color: currentColor, weight: currentThickness,
+        fillColor: currentColor, fillOpacity: 0.12
+      }).addTo(map);
     }
   });
   map.on('mouseup', function(){
@@ -3377,6 +3324,15 @@
       selectCoordinate(e.latlng);
       return;
     }
+    if (activeTool === 'polygon') {
+      drawingPoints.push(e.latlng);
+      if (previewLayer) map.removeLayer(previewLayer);
+      previewLayer = L.polygon(drawingPoints, {
+        color: currentColor, weight: currentThickness,
+        fillColor: currentColor, fillOpacity: 0.12
+      }).addTo(map);
+      return;
+    }
     if (activeTool === 'line' || activeTool === 'dashed-line') {
       drawingPoints.push(e.latlng);
       if (previewLayer) map.removeLayer(previewLayer);
@@ -3412,7 +3368,7 @@
       if (drawingPoints.length === 0) {
         drawingPoints.push(e.latlng);
       } else {
-        addArrow(drawingPoints[0], e.latlng, currentColor, currentThickness, activeTool === 'dashed-arrow');
+        addArrow(drawingPoints[0], e.latlng, currentColor, currentThickness, activeTool === 'dashed-arrow', activeTool === 'pointed-arrow');
         if (previewLayer) { map.removeLayer(previewLayer); previewLayer = null; }
         drawingPoints = [];
       }
@@ -3442,7 +3398,7 @@
     iconSize: [32, 21], iconAnchor: [16, 21], popupAnchor: [0, -21]
   });
 
-  function addArrow(start, end, color, weight, isDashed) {
+  function addArrow(start, end, color, weight, isDashed, isPointed) {
     var group = L.layerGroup();
     var options = { color: color, weight: weight };
     if (isDashed) options.dashArray = '6, 6';
@@ -3451,8 +3407,8 @@
     var p1 = map.latLngToLayerPoint(start);
     var p2 = map.latLngToLayerPoint(end);
     var angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-    var headLength = Math.max(12, weight * 3);
-    var headAngle = Math.PI / 7;
+    var headLength = isPointed ? Math.max(22, weight * 5) : Math.max(12, weight * 3);
+    var headAngle = isPointed ? Math.PI / 13 : Math.PI / 7;
     var leftPt = L.point(p2.x - headLength * Math.cos(angle - headAngle), p2.y - headLength * Math.sin(angle - headAngle));
     var rightPt = L.point(p2.x - headLength * Math.cos(angle + headAngle), p2.y - headLength * Math.sin(angle + headAngle));
     var head = L.polygon(
@@ -3495,6 +3451,13 @@
       var line = L.polyline(drawingPoints, lineOptions);
       attachEraser(line);
       userDrawings.addLayer(line);
+    } else if (activeTool === 'polygon' && drawingPoints.length >= 3) {
+      var polygon = L.polygon(drawingPoints, {
+        color: currentColor, weight: currentThickness,
+        fillColor: currentColor, fillOpacity: 0.28
+      });
+      attachEraser(polygon);
+      userDrawings.addLayer(polygon);
     }
     resetDrawingState();
   }
@@ -3643,9 +3606,16 @@
     applyPolygonBorderSetting();
   });
   var crosshairToggle = document.getElementById('chkCrosshair');
-  if (crosshairToggle) crosshairToggle.addEventListener('change', function(){
-    document.getElementById('crosshair').classList.toggle('active', crosshairToggle.checked);
-  });
+  if (crosshairToggle) {
+    crosshairToggle.checked = document.getElementById('crosshair').classList.contains('active');
+    crosshairToggle.addEventListener('change', function(){
+      setCrosshairVisible(crosshairToggle.checked);
+    });
+    var crosshairControl = document.getElementById('btnCrosshairToggle');
+    if (crosshairControl) crosshairControl.addEventListener('click', function(){
+      setTimeout(function(){ crosshairToggle.checked = document.getElementById('crosshair').classList.contains('active'); }, 0);
+    });
+  }
 
   var fullscreenButton = document.getElementById('btnFullscreenV2');
   if (fullscreenButton) fullscreenButton.addEventListener('click', function(){
@@ -3657,6 +3627,9 @@
       document.exitFullscreen();
     }
   });
+  document.addEventListener('fullscreenchange', function(){
+    setTimeout(function(){ map.invalidateSize({ animate: false }); }, 120);
+  });
 
   applyLanguage();
   scheduleWeatherRefresh();
@@ -3665,9 +3638,6 @@
 </script>
 </body>
 </html>
-
-Используйте Astra для решения самых сложных задач
-Перейдите на план Pro, чтобы получить полный доступ к Astra — нашей самой мощной модели для сложных задач.
 
 
 
