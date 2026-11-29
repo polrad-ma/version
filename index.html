@@ -1,3 +1,40 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -48,14 +85,14 @@
   <style>
     :root{
       --bg:#171a23; --panel:#1c212c; --panel2:#232a3a; --panel3:#2c3345; --border:#343d52;
-      --text:#eef1f7; --sub:#8891a5; --accent:#3254ad; --accent-hover:#4064c9; --accent-soft:#3254ad26;
+      --text:#eef1f7; --sub:#8891a5; --accent:#2878c7; --accent-hover:#3690df; --accent-soft:#2878c726;
       --accent2:#e0526a; --good:#35c98c; --warn:#e0a83f;
       --radius:9px; --radius-sm:6px;
       --shadow:0 8px 24px #00000055;
     }
     :root[data-theme="light"]{
       --bg:#eef1f7; --panel:#ffffff; --panel2:#f2f4f9; --panel3:#e6eaf2; --border:#d7dce6;
-      --text:#1a1e29; --sub:#5b6478; --accent:#3254ad; --accent-hover:#25408f; --accent-soft:#3254ad1c;
+      --text:#1a1e29; --sub:#5b6478; --accent:#2878c7; --accent-hover:#1f65a8; --accent-soft:#2878c71c;
       --accent2:#c8384f; --good:#1c9c68; --warn:#b87a1e;
       --shadow:0 8px 24px #1a1e2922;
     }
@@ -98,6 +135,8 @@
     .sidebar-header{padding:16px 18px 12px;border-bottom:1px solid var(--border);}
     .sidebar-header h1{font-size:14.5px;margin:0 0 2px;font-weight:700;letter-spacing:.01em;}
     .sidebar-header p{font-size:11px;color:var(--sub);margin:0;}
+    .header-quick-actions{display:flex;justify-content:flex-end;margin-top:6px;}
+    .header-quick-actions button{padding:4px 8px;font-size:10.5px;}
     .day-counter{
       display: flex;
       align-items: center;
@@ -530,6 +569,8 @@
     #comparisonPanel .comp-result .diff-red { color: var(--accent2); font-weight: 700; }
     #comparisonPanel .comp-result .diff-blue { color: #5a82f0; font-weight: 700; }
     #comparisonPanel .comp-result .diff-neutral { color: var(--good); font-weight: 700; }
+    #comparisonPanel .compare-town-toggle{display:flex;align-items:center;gap:6px;margin:5px 0 7px;font-size:11px;color:var(--sub);cursor:pointer;}
+    #comparisonPanel .compare-town-toggle input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer;}
 
     /* ===================== SITUATION ===================== */
     #summaryPanel{
@@ -835,6 +876,9 @@
     <div class="sidebar-header">
       <h1 data-i18n="mapTitle">Russo-Ukrainian War Map</h1>
       <p data-i18n="mapSubtitle">Polrad Mapping · sandbox</p>
+      <div class="header-quick-actions">
+        <button type="button" id="btnFullscreenV2" class="small" title="Toggle fullscreen">⛶ Fullscreen</button>
+      </div>
       <div class="day-counter">
         <span class="counter-number" id="dayCounterNumber">—</span>
         <span class="counter-label" data-i18n="dayCounterLabel">days since 24 Feb 2022</span>
@@ -882,6 +926,13 @@
             <option value="black-transparent" data-i18n="terrainBlackTransparent">Black, transparent</option>
           </select>
         </div>
+      </div>
+
+      <div class="overlay-section">
+        <h3 data-i18n="viewerOptionsHeading">Map display</h3>
+        <div class="overlay-row"><input type="checkbox" id="chkTownMarkers" checked><label for="chkTownMarkers" data-i18n="townMarkersToggle">Town markers</label></div>
+        <div class="overlay-row"><input type="checkbox" id="chkPolygonBorders" checked><label for="chkPolygonBorders" data-i18n="polygonBordersToggle">Polygon borders</label></div>
+        <div class="overlay-row"><input type="checkbox" id="chkCrosshair"><label for="chkCrosshair" data-i18n="crosshairToggle">Center crosshair</label></div>
       </div>
 
       <div id="summaryPanel">
@@ -970,6 +1021,7 @@
         <h3 data-i18n="comparisonHeading">Compare dates</h3>
         <select id="compareDateA"><option value="">Date A…</option></select>
         <select id="compareDateB"><option value="">Date B…</option></select>
+        <label class="compare-town-toggle"><input type="checkbox" id="compareTownChanges" checked> <span data-i18n="comparisonTownChanges">Show town changes</span></label>
         <button id="btnCompare" data-i18n="comparisonRun" style="width:100%;margin-top:4px;font-size:11px;">Compare</button>
         <div class="comp-result" id="compareResult" data-i18n="comparisonIdle">Pick two dates with updates since 20 Sep 2026.</div>
         <button id="btnClearCompare" class="small" data-i18n="comparisonClear" style="width:100%;margin-top:6px;display:none;">Clear comparison</button>
@@ -1022,6 +1074,7 @@
   <button class="tool-btn" id="btn-freehand-arrow" onclick="setActiveTool('freehand-arrow')" data-i18n="toolFreehandArrow">Freehand arrow</button>
   <button class="tool-btn" id="btn-line" onclick="setActiveTool('line')" data-i18n="toolLine">Line</button>
   <button class="tool-btn" id="btn-arrow" onclick="setActiveTool('arrow')" data-i18n="toolArrow">Arrow</button>
+  <button class="tool-btn" id="btn-pointed-arrow" onclick="setActiveTool('pointed-arrow')" data-i18n="toolPointedArrow">Pointed arrow</button>
 
   <div class="tool-group-header" data-i18n="toolGroupDashed">Dashed tools</div>
   <button class="tool-btn" id="btn-dashed-freehand" onclick="setActiveTool('dashed-freehand')" data-i18n="toolDashedFreehand">Dashed freehand</button>
@@ -1042,7 +1095,7 @@
 
   <div id="color-row">
     <span class="color-btn selected" id="color-red" style="background:#ff0000; color:white;" onclick="setColor('#ff0000')" data-i18n="colorRed">Red</span>
-    <span class="color-btn" id="color-blue" style="background:#0000ff; color:white;" onclick="setColor('#0000ff')" data-i18n="colorBlue">Blue</span>
+    <span class="color-btn" id="color-blue" style="background:#2878c7; color:white;" onclick="setColor('#2878c7')" data-i18n="colorBlue">Blue</span>
     <span class="color-btn" id="color-green" style="background:#2ecc71; color:white;" onclick="setColor('#2ecc71')" data-i18n="colorGreen">Green</span>
     <span class="color-btn" id="color-yellow" style="background:#f1c40f; color:black;" onclick="setColor('#f1c40f')" data-i18n="colorYellow">Yellow</span>
     <span class="color-btn" id="color-black" style="background:#171717; color:white;" onclick="setColor('#171717')" data-i18n="colorBlack">Black</span>
@@ -1078,6 +1131,10 @@
       toolCoordTitle: "Click anywhere on the map to look up its coordinates",
       layersHeading: "Layers",
       terrainHeading: "Terrain",
+      viewerOptionsHeading: "Map display",
+      townMarkersToggle: "Town markers",
+      polygonBordersToggle: "Polygon borders",
+      crosshairToggle: "Center crosshair",
       terrainToggle: "Elevation overlay",
       terrainColor: "Color (hypsometric)",
       terrainBW: "Black & white",
@@ -1108,6 +1165,7 @@
       toolFreehandArrow: "Freehand arrow",
       toolLine: "Line",
       toolArrow: "Arrow",
+      toolPointedArrow: "Pointed arrow",
       toolDashedFreehand: "Dashed freehand",
       toolDashedFreehandArrow: "Dashed freehand arrow",
       toolDashedLine: "Dashed line",
@@ -1146,6 +1204,7 @@
       comparisonNoData: "No snapshot data for one of the dates.",
       comparisonLoading: "Loading snapshots…",
       comparisonClear: "Clear comparison",
+      comparisonTownChanges: "Show town changes",
       comparisonResult: "Difference between {a} and {b}",
       comparisonGained: "Gained by Russia",
       comparisonLost: "Lost by Russia",
@@ -1194,6 +1253,10 @@
       toolCoordTitle: "Нажмите в любом месте карты, чтобы узнать координаты",
       layersHeading: "Слои",
       terrainHeading: "Рельеф",
+      viewerOptionsHeading: "Отображение карты",
+      townMarkersToggle: "Маркеры городов",
+      polygonBordersToggle: "Границы полигонов",
+      crosshairToggle: "Перекрестие в центре",
       terrainToggle: "Слой рельефа",
       terrainColor: "Цветной (гипсометрический)",
       terrainBW: "Чёрно-белый",
@@ -1224,6 +1287,7 @@
       toolFreehandArrow: "Свободная стрелка",
       toolLine: "Линия",
       toolArrow: "Стрелка",
+      toolPointedArrow: "Стрелка с остриём",
       toolDashedFreehand: "Пунктирная свободная",
       toolDashedFreehandArrow: "Пунктирная свободная стрелка",
       toolDashedLine: "Пунктирная линия",
@@ -1262,6 +1326,7 @@
       comparisonNoData: "Нет данных снимка для одной из дат.",
       comparisonLoading: "Загрузка снимков…",
       comparisonClear: "Очистить сравнение",
+      comparisonTownChanges: "Показывать изменения контроля городов",
       comparisonResult: "Разница между {a} и {b}",
       comparisonGained: "Получено Россией",
       comparisonLost: "Потеряно Россией",
@@ -1988,14 +2053,60 @@
     });
   }
 
+  var showPolygonBorders = true;
+  var showTownMarkers = true;
+  var townMarkersLayer = L.layerGroup().addTo(map);
+
+  function renderSnapshotTownMarkers(snapshot) {
+    townMarkersLayer.clearLayers();
+    if (!snapshot) return;
+    var raw = snapshot.town_markers || snapshot.townMarkers || snapshot.towns || snapshot.settlements || null;
+    if (!raw) return;
+    var entries = [];
+    if (Array.isArray(raw.features)) {
+      raw.features.forEach(function(feature, index){
+        if (!feature || !feature.geometry || feature.geometry.type !== 'Point') return;
+        var c = feature.geometry.coordinates || [], p = feature.properties || {};
+        entries.push({name:p.name || ('Town ' + (index + 1)),lat:Number(c[1]),lng:Number(c[0]),color:p.color || p.status || 'gray'});
+      });
+    } else {
+      Object.keys(raw).forEach(function(key){
+        var item = raw[key] || {}, c = item.coordinates || item.geometry && item.geometry.coordinates;
+        entries.push({name:item.name || key,lat:Number(item.lat != null ? item.lat : c && c[1]),lng:Number(item.lng != null ? item.lng : c && c[0]),color:item.color || item.status || 'gray'});
+      });
+    }
+    entries.forEach(function(item){
+      if (!Number.isFinite(item.lat) || !Number.isFinite(item.lng)) return;
+      var c = String(item.color).toLowerCase();
+      var fill = (c === 'red' || c === 'ru' || c === 'russia') ? '#e0526a' :
+                 (c === 'blue' || c === 'ua' || c === 'ukraine') ? '#2878c7' : '#8891a5';
+      var marker = L.circleMarker([item.lat,item.lng], {radius:5,color:'#fff',weight:1.5,fillColor:fill,fillOpacity:1});
+      marker.bindPopup('<b>' + escapeHtml(item.name) + '</b><br>' + escapeHtml(c));
+      townMarkersLayer.addLayer(marker);
+    });
+    if (showTownMarkers && !map.hasLayer(townMarkersLayer)) townMarkersLayer.addTo(map);
+    if (!showTownMarkers && map.hasLayer(townMarkersLayer)) map.removeLayer(townMarkersLayer);
+  }
+
+  function applyPolygonBorderSetting() {
+    Object.keys(mainLayers).forEach(function(name){
+      var layer = mainLayers[name], info = layer && layer._layerInfo;
+      if (!layer || !layer.setStyle || !info) return;
+      layer.setStyle({
+        color: showPolygonBorders ? (info.outlineColor || info.color) : (info.color || info.outlineColor),
+        weight: showPolygonBorders ? (info.weight !== undefined ? info.weight : 2) : 0
+      });
+    });
+  }
+
   function makeGeoLayer(layerInfo, data) {
     return L.geoJSON(data, {
       pane: layerInfo.pane,
       smoothFactor: layerInfo.smoothFactor !== undefined ? layerInfo.smoothFactor : 1.0,
       style: function(){
         var style = {
-          color: layerInfo.outlineColor || layerInfo.color,
-          weight: layerInfo.weight !== undefined ? layerInfo.weight : 2,
+          color: showPolygonBorders ? (layerInfo.outlineColor || layerInfo.color) : (layerInfo.color || layerInfo.outlineColor),
+          weight: showPolygonBorders ? (layerInfo.weight !== undefined ? layerInfo.weight : 2) : 0,
           fillColor: layerInfo.color,
           fillOpacity: layerInfo.fillOpacity !== undefined ? layerInfo.fillOpacity : 0.4
         };
@@ -2586,6 +2697,7 @@
 
   /* --- Comparison tool --- */
   var compareLayers = [];
+  var compareTownLayer = null;
   var compareActive = false;
 
   function renderCompareSelects() {
@@ -2616,10 +2728,68 @@
   function clearComparison() {
     compareLayers.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
     compareLayers = [];
+    if (compareTownLayer && map.hasLayer(compareTownLayer)) map.removeLayer(compareTownLayer);
+    compareTownLayer = null;
     compareActive = false;
     document.getElementById('btnClearCompare').style.display = 'none';
     document.getElementById('compareResult').textContent = t('comparisonIdle');
     document.getElementById('compareResult').className = 'comp-result';
+  }
+
+
+  // Optional settlement-marker comparison. Supports the public-map snapshot
+  // format (town_markers/townMarkers) and GeoJSON point collections.
+  function snapshotTownMarkers(snapshot) {
+    if (!snapshot) return {};
+    var raw = snapshot.town_markers || snapshot.townMarkers || snapshot.towns || snapshot.settlements || null;
+    if (!raw) return {};
+    var result = {};
+    if (Array.isArray(raw.features)) {
+      raw.features.forEach(function(feature, index){
+        if (!feature || !feature.geometry || feature.geometry.type !== 'Point') return;
+        var c = feature.geometry.coordinates || [], p = feature.properties || {};
+        var name = String(p.name || p.title || ('town-' + index));
+        result[name.toLowerCase()] = {
+          name:name, lng:Number(c[0]), lat:Number(c[1]),
+          color:String(p.color || p.status || 'gray').toLowerCase(),
+          shape:String(p.shape || 'circle').toLowerCase()
+        };
+      });
+    } else {
+      Object.keys(raw).forEach(function(key){
+        var item = raw[key] || {};
+        var coords = item.coordinates || item.geometry && item.geometry.coordinates;
+        result[key.toLowerCase()] = {
+          name:item.name || key,
+          lat:Number(item.lat != null ? item.lat : coords && coords[1]),
+          lng:Number(item.lng != null ? item.lng : coords && coords[0]),
+          color:String(item.color || item.status || 'gray').toLowerCase(),
+          shape:String(item.shape || 'circle').toLowerCase()
+        };
+      });
+    }
+    return result;
+  }
+
+  function buildTownChangesLayer(snapshotA, snapshotB) {
+    var before = snapshotTownMarkers(snapshotA);
+    var after = snapshotTownMarkers(snapshotB);
+    var group = L.layerGroup();
+    var changed = 0;
+    Object.keys(after).forEach(function(key){
+      var a = before[key], b = after[key];
+      if (!a || !b || a.color === b.color || !Number.isFinite(b.lat) || !Number.isFinite(b.lng)) return;
+      var color = b.color === 'red' || b.color === 'ru' || b.color === 'russia' ? '#e0526a' :
+                  b.color === 'blue' || b.color === 'ua' || b.color === 'ukraine' ? '#2878c7' : '#8891a5';
+      var marker = L.circleMarker([b.lat,b.lng], {
+        radius: b.shape === 'star' ? 8 : (b.shape === 'square' ? 6 : 5),
+        color:'#ffffff', weight:1.5, fillColor:color, fillOpacity:1
+      });
+      marker.bindPopup('<b>' + escapeHtml(b.name) + '</b><br>' + escapeHtml(a.color) + ' → ' + escapeHtml(b.color));
+      group.addLayer(marker);
+      changed++;
+    });
+    return {layer:group,count:changed,hasData:Object.keys(before).length > 0 && Object.keys(after).length > 0};
   }
 
   document.getElementById('btnCompare').addEventListener('click', function(){
@@ -2647,6 +2817,8 @@
       // Clear previous comparison layers
       compareLayers.forEach(function(l){ if (map.hasLayer(l)) map.removeLayer(l); });
       compareLayers = [];
+      if (compareTownLayer && map.hasLayer(compareTownLayer)) map.removeLayer(compareTownLayer);
+      compareTownLayer = null;
 
       // Extract russia polygons from both snapshots
       var russiaA = snapA['russia'] || null;
@@ -2703,6 +2875,16 @@
         if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40] });
       } catch(e) {}
 
+      var townChangeHtml = '';
+      var townToggle = document.getElementById('compareTownChanges');
+      if (!townToggle || townToggle.checked) {
+        var townResult = buildTownChangesLayer(snapA, snapB);
+        if (townResult.hasData) {
+          compareTownLayer = townResult.layer.addTo(map);
+          townChangeHtml = '<br>Town control changes: <b>' + townResult.count + '</b>';
+        }
+      }
+
       compareActive = true;
       document.getElementById('btnClearCompare').style.display = 'block';
 
@@ -2712,7 +2894,7 @@
         '<b>' + t('comparisonResult').replace('{a}', dA).replace('{b}', dB) + '</b><br>' +
         t('comparisonGained') + ': <span class="diff-red">+' + gainedArea.toFixed(2) + ' km²</span><br>' +
         t('comparisonLost') + ': <span class="diff-blue">-' + lostArea.toFixed(2) + ' km²</span><br>' +
-        t('comparisonNet') + ': <span class="' + cls + '">' + sign + net.toFixed(2) + ' km²</span>';
+        t('comparisonNet') + ': <span class="' + cls + '">' + sign + net.toFixed(2) + ' km²</span>' + townChangeHtml;
     }).catch(function(err){
       out.textContent = 'Load error: ' + err.message;
     });
@@ -2767,11 +2949,14 @@
       var snapUrl = LIVE_ROOT + item.snapshot;
       fetchGeoJSON(snapUrl).then(function(snap){
         swapSwappableLayers(snap);
+        renderSnapshotTownMarkers(snap);
+        applyPolygonBorderSetting();
       }).catch(function(err){
         console.warn('Could not load advance snapshot:', err);
       });
     } else {
       swapSwappableLayers(null);
+      renderSnapshotTownMarkers(null);
     }
   }
 
@@ -3074,7 +3259,7 @@
   function setColor(color) {
     currentColor = color;
     var colorMap = {
-      '#ff0000': 'color-red', '#0000ff': 'color-blue', '#2ecc71': 'color-green',
+      '#ff0000': 'color-red', '#2878c7': 'color-blue', '#2ecc71': 'color-green',
       '#f1c40f': 'color-yellow', '#171717': 'color-black', '#ffffff': 'color-white'
     };
     Object.keys(colorMap).forEach(function(key){
@@ -3142,7 +3327,7 @@
       }).addTo(map);
       return;
     }
-    if ((activeTool === 'arrow' || activeTool === 'dashed-arrow') && drawingPoints.length === 1) {
+    if ((activeTool === 'arrow' || activeTool === 'dashed-arrow' || activeTool === 'pointed-arrow') && drawingPoints.length === 1) {
       if (previewLayer) map.removeLayer(previewLayer);
       var options = { color: currentColor, weight: currentThickness };
       if (activeTool === 'dashed-arrow') options.dashArray = '6, 6';
@@ -3223,7 +3408,7 @@
       userDrawings.addLayer(flagMarker);
       return;
     }
-    if (activeTool === 'arrow' || activeTool === 'dashed-arrow') {
+    if (activeTool === 'arrow' || activeTool === 'dashed-arrow' || activeTool === 'pointed-arrow') {
       if (drawingPoints.length === 0) {
         drawingPoints.push(e.latlng);
       } else {
@@ -3446,6 +3631,33 @@
   /* =========================================================
      BOOT
      ========================================================= */
+  var townToggle = document.getElementById('chkTownMarkers');
+  if (townToggle) townToggle.addEventListener('change', function(){
+    showTownMarkers = townToggle.checked;
+    if (showTownMarkers) townMarkersLayer.addTo(map);
+    else if (map.hasLayer(townMarkersLayer)) map.removeLayer(townMarkersLayer);
+  });
+  var borderToggle = document.getElementById('chkPolygonBorders');
+  if (borderToggle) borderToggle.addEventListener('change', function(){
+    showPolygonBorders = borderToggle.checked;
+    applyPolygonBorderSetting();
+  });
+  var crosshairToggle = document.getElementById('chkCrosshair');
+  if (crosshairToggle) crosshairToggle.addEventListener('change', function(){
+    document.getElementById('crosshair').classList.toggle('active', crosshairToggle.checked);
+  });
+
+  var fullscreenButton = document.getElementById('btnFullscreenV2');
+  if (fullscreenButton) fullscreenButton.addEventListener('click', function(){
+    if (!document.fullscreenElement) {
+      var root = document.documentElement;
+      if (root.requestFullscreen) root.requestFullscreen();
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+
   applyLanguage();
   scheduleWeatherRefresh();
   setTimeout(function(){ map.invalidateSize(); }, 200);
@@ -3453,3 +3665,10 @@
 </script>
 </body>
 </html>
+
+Используйте Astra для решения самых сложных задач
+Перейдите на план Pro, чтобы получить полный доступ к Astra — нашей самой мощной модели для сложных задач.
+
+
+
+
